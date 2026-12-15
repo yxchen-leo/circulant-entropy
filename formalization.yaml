@@ -1,30 +1,30 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
   name: Entropy of partial circulant products and binary Toeplitz matrices
-  description: The first floor(10 n / log n) cyclic correlations of independent uniform binary strings
-    have at least n/10 bits of conditional entropy on average given either string. A fixed binary
-    Toeplitz matrix with high output entropy follows.
+  description: For two independent uniform binary strings of length n ≥ 2, the first floor(10 n
+    / log n) integer cyclic correlations carry at least n/10 bits of conditional entropy given either
+    string, on average. A binary Toeplitz matrix with high output entropy follows.
   authors:
-    - yxchen-leo
+    - Chen Yanxi
   license: Apache-2.0
   responsible_maintainers:
-    - yxchen-leo
+    - Chen Yanxi
 sources:
   - title: Entropy of partial circulant products and binary Toeplitz matrices
     authors:
       - Chen Yanxi
-    type: article
-    id: output/pdf/CirculantEntropy.pdf
+    type: paper
+    id: https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/output/pdf/CirculantEntropy.pdf
     relationship: formalizes
-    note: Manuscript version 1.0.0. The article is separate from the software license. See the statement
-      map below.
+    note: Companion paper, version 1.0.0, developed alongside the proof. The alignment below identifies
+      the statements and the limits of the formalization.
+    location: Theorems 1.1 and 1.2
   - title: A conjecture about the entropy of matrix vector products
     authors:
       - user45564
     id: https://mathoverflow.net/questions/176987
-    type: web-post
-    relationship: formalizes
+    type: web discussion
+    relationship: adapts
     note: Strengthened to conditional entropy and all qualifying sizes.
   - title: The complexity of computation in bit streams
     authors:
@@ -32,19 +32,19 @@ sources:
       - Markus Jalsenius
       - Benjamin Sach
     id: https://arxiv.org/abs/1504.00834
-    type: article
+    type: paper
     location: Conjecture 1, page 16
     relationship: formalizes
     note: The formalized matrix conjecture is used for the online application. The cell-probe model
       is treated on paper.
   - title: Strongly log-concave measures and lattices
     id: https://arxiv.org/abs/2610.29238v2
-    type: article
+    type: paper
     location: Section 3
     relationship: background
   - title: An inequality for Gaussians on lattices
     id: https://arxiv.org/abs/1502.04796
-    type: article
+    type: paper
     relationship: background
 related_formalizations:
   - id: https://github.com/lefttosolve2/open-math-agents/pull/100744
@@ -59,7 +59,7 @@ related_formalizations:
   - id: https://github.com/yxchen-leo/open-math-agents/tree/f0a8800c243a1bc236d7a6d1bc4bce30c9a48bf0/research/mo-176987/
     relationship: builds-on
     note: Standalone predecessor. The present edition reorganizes its code into modules, upgrades
-      Lean and adds the paper-specific interface. See docs/contributions.md.
+      Lean and adds the paper-specific interface. See the README for attribution.
 classification:
   arxiv:
     - cs.IT
@@ -78,7 +78,8 @@ automation:
       tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
         separate credit.
   notes: OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature
-    searches and manuscript drafting. Earlier contributions are documented in the sources and docs/contributions.md.
+    searches and manuscript drafting. Earlier contributions are documented in the sources and the
+    README.
 status:
   scope: Theorems 1.1 and 1.2, including all larger row counts, the average bound and the fixed
     binary Toeplitz matrix. The cell-probe corollary has a separate paper proof. The three intentional
@@ -223,9 +224,7 @@ alignment:
       note: Paper proof for zero-error online computation under the stated memory assumptions.
     - source: Section 8, small example
       status: not-formalized
-      note: Exact finite enumeration in computations/finite.py.
+      note: Exact finite enumeration in https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/computations/finite.py
 acknowledgements: trnorga (formal statement), para1lel (binary projection and finite Fourier arguments),
   wtho704 (related Fourier proposal), domotorp (early collision idea). The paper records the Gaussian
   and information transfer sources.
-repository:
-  role: substantive-development

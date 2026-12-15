@@ -1,8 +1,6 @@
 # Entropy of partial circulant products and binary Toeplitz matrices
 
-**Chen Yanxi** · Manuscript dated 15 December 2026 · 11 pages
-
-[Read the paper](output/pdf/CirculantEntropy.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Companion paper, v1.0.0](https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/output/pdf/CirculantEntropy.pdf) · [Statement map](formalization.yaml) · [Challenge](lean/Challenge.lean) · [Solution](lean/Solution.lean)
 
 Let $X,V$ be independent uniform binary strings of length $n\ge 2$. Write $Y_s$ for $s$ consecutive cyclic correlations, with ordinary integer sums. Theorem 1.1 gives
 
@@ -14,31 +12,42 @@ in bits whenever $s\ge\lfloor 10n/\log n\rfloor$. For $\log n>250$ it suffices t
 
 For $h\ge2$ and $n=\lfloor h\log_2 h\rfloor$, Theorem 1.2 gives a binary Toeplitz matrix of height $h$ and width $n$ with $H(MV)\ge n/150\ge h\log_2 h/300$. The first inequality holds on average over a uniform circulant first row. See the [MathOverflow question](https://mathoverflow.net/questions/176987) and [Conjecture 1 of Clifford, Jalsenius and Sach](https://arxiv.org/pdf/1504.00834#page=16).
 
-## Reading the proof
+## Scope
 
-Lean covers [Theorems 1.1 and 1.2](lean/CirculantEntropy/EntropyTheorems.lean), the [average bound](lean/CirculantEntropy/Toeplitz.lean) and the [real matrix interpretation](lean/CirculantEntropy/RealProduct.lean). **Corollary 7.1 on online convolution has a paper proof only.** The small examples in Section 8 have separate [exact enumeration checks](computations/finite.py).
+Lean covers [Theorems 1.1 and 1.2](lean/CirculantEntropy/EntropyTheorems.lean), the [average bound](lean/CirculantEntropy/Toeplitz.lean) and the [real matrix interpretation](lean/CirculantEntropy/RealProduct.lean). **Corollary 7.1 on online convolution has a paper proof only.** The small examples in Section 8 have separate [exact enumeration checks](https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/computations/finite.py).
 
-The [proof outline](docs/proof-outline.md) follows the argument section by section. The [Lean guide](lean/README.md) describes the independent [statements](lean/Challenge.lean) and the solution. The [machine-readable mapping](formalization.yaml) lists the covered results and their scope.
+The [Comparator configuration](lean/comparator.json) selects the following results.
 
-## Reproduce the results
+- `CirculantClaim.conditional_bound`
+- `CirculantClaim.matrix_exists`
+- `CirculantClaim.matrix_average`
 
-With Git, Python 3.10 or later, elan and either Tectonic or XeLaTeX, run the following from the repository root.
+The challenge states three proof obligations. Its placeholders are intentional. The solution imports the proof modules separately. The [statement map](formalization.yaml) records the correspondence with the paper, assumptions and items outside the formal proof.
+
+## Verification
+
+Use Lean 4.35.0 with the checked-in Lake manifest. Run the following from the directory containing `lakefile.toml`.
 
 ```sh
-cd lean
 lake exe cache get
-cd ..
-python scripts/verify_all.py
+lake build Solution
+lake build Challenge
 ```
 
-To run just the exact examples, use `python scripts/check_computations.py`. For individual checks, an offline Mathlib checkout or the source package, see the [reproduction guide](docs/reproducibility.md). A PDF build leaves the checked-in manuscript unchanged.
+## Sources and contributions
 
-## Attribution and citation
+[trnorga](https://github.com/lefttosolve2/open-math-agents/pull/100744) formalized the [original question](https://mathoverflow.net/questions/176987). The collision idea appears in the discussion by domotorp. The small ranges build on [para1lel](https://github.com/lefttosolve2/open-math-agents/pull/195433), including a binary projection argument. The finite Fourier approach also draws on wtho704's related research note 2418358.
 
-This manuscript and its accompanying formalization used OpenAI Codex (GPT-6) extensively. [Contributions and sources](docs/contributions.md) describes the roles of earlier contributors, the source history and AI assistance. This repository makes no claim of priority or peer review.
+The large-range proof uses a symmetry-preserving Gaussian estimate, building on work of [Letwin, Reis and Rothvoss](https://arxiv.org/abs/2610.29238v2) and [Regev and Stephens-Davidowitz](https://arxiv.org/abs/1502.04796). The application addresses [Conjecture 1 of Clifford, Jalsenius and Sach](https://arxiv.org/abs/1504.00834). Their information-transfer argument underlies the paper's computational application.
 
-For the paper use the [BibTeX entry](citation.bib). The [citation file](CITATION.cff) also identifies the software version. [History](HISTORY.md) records the changes in this edition.
+This development combines the ranges, proves the conditional bounds under either conditioning, treats a shorter row range and derives the binary Toeplitz matrix bounds. The original unconditional target remains available as `OMA.solution`.
 
-## Rights
+The earlier `MO176987.lean` has been split into the sample-space definitions, Gaussian and lattice estimates, signed shift, ideals, exceptional frequencies, Fourier analysis, binary estimates and entropy. Conditional entropy, row counts and the real embedding are in separate modules. `Toeplitz.lean` and `EntropyTheorems.lean` supply the application and combined statements. The new interface includes the average over first rows.
 
-The software, including the Lean code, computations, verification scripts and workflow, is distributed under the [Apache License, Version 2.0](LICENSE). The manuscript, its TeX sources and the PDF are © 2026 Chen Yanxi. **All rights reserved for the manuscript.** See [NOTICE](NOTICE) for the boundary and the upstream notices.
+See also the [earlier standalone formalization](https://github.com/yxchen-leo/open-math-agents/tree/f0a8800c243a1bc236d7a6d1bc4bce30c9a48bf0/research/mo-176987) and the [detailed attribution](https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/docs/contributions.md).
+
+OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature searches and manuscript drafting. Earlier contributions are documented in the sources and the README.
+
+## License
+
+The files in this snapshot are distributed under [Apache-2.0](LICENSE). See the [notice](NOTICE) and the [upstream notice](lean/UPSTREAM-NOTICE.txt). The separately linked paper is outside this distribution.

@@ -1,39 +1,53 @@
-# Lean development
+# Entropy of partial circulant products and binary Toeplitz matrices
 
-Lean 4.35.0 is fixed by [lean-toolchain](lean-toolchain). [lakefile.toml](lakefile.toml) pins Mathlib to [56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). [lake-manifest.json](lake-manifest.json) records the dependency revisions.
+[Companion paper, v1.0.0](https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/output/pdf/CirculantEntropy.pdf) · [Statement map](../formalization.yaml) · [Challenge](Challenge.lean) · [Solution](Solution.lean)
 
-## Entry points
+Let $X,V$ be independent uniform binary strings of length $n\ge 2$. Write $Y_s$ for $s$ consecutive cyclic correlations, with ordinary integer sums. Theorem 1.1 gives
 
-- [Challenge.lean](Challenge.lean) imports Mathlib only and states three questions. Each deliberate `sorry` marks one proof obligation.
-- [Solution.lean](Solution.lean) imports [CirculantEntropy.lean](CirculantEntropy.lean) and proves the same three statements using the development. It never imports the challenge.
-- [comparator.json](comparator.json) names the three statements. It leaves no definition open for replacement. [audit.json](audit.json) adds 20 theorems and lists all 17 modules in build order.
+$$
+H(Y_s)\ge H(Y_s\mid V)=H(Y_s\mid X)\ge n/10
+$$
 
-The question and answer intentionally have matching names in separate environments. Import `CirculantEntropy` to use the library or `Solution` to use the paper-facing declarations. Importing both question and answer in one environment would duplicate the declarations.
+in bits whenever $s\ge\lfloor 10n/\log n\rfloor$. For $\log n>250$ it suffices to take $s\ge\lfloor 15n/(2\log n)\rfloor$. These row thresholds use natural logarithms. Conditional entropy averages over the known string.
 
-## Check locally
+For $h\ge2$ and $n=\lfloor h\log_2 h\rfloor$, Theorem 1.2 gives a binary Toeplitz matrix of height $h$ and width $n$ with $H(MV)\ge n/150\ge h\log_2 h/300$. The first inequality holds on average over a uniform circulant first row. See the [MathOverflow question](https://mathoverflow.net/questions/176987) and [Conjecture 1 of Clifford, Jalsenius and Sach](https://arxiv.org/pdf/1504.00834#page=16).
 
-Run `lake exe cache get` and `lake build` here. The question module produces three expected placeholder warnings. From the repository root run `python scripts/check_lean.py` to reconstruct the modules in fresh storage, compare the theorem statements and replay the exported dependencies. See the [reproduction guide](../docs/reproducibility.md) for the trust assumptions and the optional Linux command.
+## Scope
 
-## Module order
+Lean covers [Theorems 1.1 and 1.2](CirculantEntropy/EntropyTheorems.lean), the [average bound](CirculantEntropy/Toeplitz.lean) and the [real matrix interpretation](CirculantEntropy/RealProduct.lean). **Corollary 7.1 on online convolution has a paper proof only.** The small examples in Section 8 have separate [exact enumeration checks](https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/computations/finite.py).
 
-| Module | Direct imports |
-| --- | --- |
-| [CirculantEntropy.Definitions](CirculantEntropy/Definitions.lean) | `Mathlib` |
-| [CirculantEntropy.Gaussian](CirculantEntropy/Gaussian.lean) | `CirculantEntropy.Definitions` |
-| [CirculantEntropy.Packing](CirculantEntropy/Packing.lean) | `CirculantEntropy.Gaussian` |
-| [CirculantEntropy.SignedShift](CirculantEntropy/SignedShift.lean) | `CirculantEntropy.Packing` |
-| [CirculantEntropy.Ideals](CirculantEntropy/Ideals.lean) | `CirculantEntropy.Packing` |
-| [CirculantEntropy.Exceptional](CirculantEntropy/Exceptional.lean) | `CirculantEntropy.SignedShift`, `CirculantEntropy.Ideals` |
-| [CirculantEntropy.Fourier](CirculantEntropy/Fourier.lean) | `CirculantEntropy.Exceptional` |
-| [CirculantEntropy.Binary](CirculantEntropy/Binary.lean) | `CirculantEntropy.Definitions` |
-| [CirculantEntropy.Entropy](CirculantEntropy/Entropy.lean) | `CirculantEntropy.Fourier`, `CirculantEntropy.Binary` |
-| [CirculantEntropy.ConditionalEntropy](CirculantEntropy/ConditionalEntropy.lean) | `CirculantEntropy.Entropy` |
-| [CirculantEntropy.PartialRows](CirculantEntropy/PartialRows.lean) | `CirculantEntropy.ConditionalEntropy` |
-| [CirculantEntropy.RealProduct](CirculantEntropy/RealProduct.lean) | `CirculantEntropy.PartialRows` |
-| [CirculantEntropy.Toeplitz](CirculantEntropy/Toeplitz.lean) | `CirculantEntropy.ConditionalEntropy` |
-| [CirculantEntropy.EntropyTheorems](CirculantEntropy/EntropyTheorems.lean) | `CirculantEntropy.RealProduct`, `CirculantEntropy.Toeplitz` |
-| [CirculantEntropy](CirculantEntropy.lean) | `CirculantEntropy.EntropyTheorems` |
-| [Solution](Solution.lean) | `CirculantEntropy` |
-| [Challenge](Challenge.lean) | `Mathlib` |
+The [Comparator configuration](comparator.json) selects the following results.
 
-[Theorem map](../docs/theorem-map.md) · [Attribution](../docs/contributions.md) · [License scope](../NOTICE)
+- `CirculantClaim.conditional_bound`
+- `CirculantClaim.matrix_exists`
+- `CirculantClaim.matrix_average`
+
+The challenge states three proof obligations. Its placeholders are intentional. The solution imports the proof modules separately. The [statement map](../formalization.yaml) records the correspondence with the paper, assumptions and items outside the formal proof.
+
+## Verification
+
+Use Lean 4.35.0 with the checked-in Lake manifest. Run the following from the directory containing `lakefile.toml`.
+
+```sh
+lake exe cache get
+lake build Solution
+lake build Challenge
+```
+
+## Sources and contributions
+
+[trnorga](https://github.com/lefttosolve2/open-math-agents/pull/100744) formalized the [original question](https://mathoverflow.net/questions/176987). The collision idea appears in the discussion by domotorp. The small ranges build on [para1lel](https://github.com/lefttosolve2/open-math-agents/pull/195433), including a binary projection argument. The finite Fourier approach also draws on wtho704's related research note 2418358.
+
+The large-range proof uses a symmetry-preserving Gaussian estimate, building on work of [Letwin, Reis and Rothvoss](https://arxiv.org/abs/2610.29238v2) and [Regev and Stephens-Davidowitz](https://arxiv.org/abs/1502.04796). The application addresses [Conjecture 1 of Clifford, Jalsenius and Sach](https://arxiv.org/abs/1504.00834). Their information-transfer argument underlies the paper's computational application.
+
+This development combines the ranges, proves the conditional bounds under either conditioning, treats a shorter row range and derives the binary Toeplitz matrix bounds. The original unconditional target remains available as `OMA.solution`.
+
+The earlier `MO176987.lean` has been split into the sample-space definitions, Gaussian and lattice estimates, signed shift, ideals, exceptional frequencies, Fourier analysis, binary estimates and entropy. Conditional entropy, row counts and the real embedding are in separate modules. `Toeplitz.lean` and `EntropyTheorems.lean` supply the application and combined statements. The new interface includes the average over first rows.
+
+See also the [earlier standalone formalization](https://github.com/yxchen-leo/open-math-agents/tree/f0a8800c243a1bc236d7a6d1bc4bce30c9a48bf0/research/mo-176987) and the [detailed attribution](https://github.com/yxchen-leo/circulant-entropy/blob/9cc17599ef9cb442b0eb792d610c36c2b474cc32/docs/contributions.md).
+
+OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature searches and manuscript drafting. Earlier contributions are documented in the sources and the README.
+
+## License
+
+The files in this snapshot are distributed under [Apache-2.0](../LICENSE). See the [notice](../NOTICE) and the [upstream notice](UPSTREAM-NOTICE.txt). The separately linked paper is outside this distribution.
