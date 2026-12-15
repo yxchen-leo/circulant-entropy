@@ -1,0 +1,92 @@
+\section{A projection associated with a signed shift}\label{s:projection}
+From now on $m$ is a power of two, $m\ge2$, with $22m\le s$ and $24m\le n$. Set $r=\fl{n/(24m)}$. Identify $\R^m$ with the ring $\R[z]/(z^m+1)$ in the monomial basis. Let $T_y$ be multiplication by $y$ in this ring. For $S=128$ consider the lattice
+\begin{equation}\label{e:lattice}
+ \Latt_y=\{(a/S,S(b-T_y a))\ :\ a,b\in\Z^m\}\ \subset\ \R^{2m}.
+\end{equation}
+It has covolume one. For a lattice $\Latt$ put
+$\rho(\Latt)=\sum_{x\in\Latt}\ee^{-\pi\norm{x}^2}$, using the Euclidean norm.
+We write $\abs{A}$ for Lebesgue measure when $A$ is a measurable subset of Euclidean space.
+
+\begin{proposition}\label{p:projection}
+For the above choices,
+\begin{equation}\label{e:project}
+ \cc_s\le \ee^{-2mr}
+ +\abs{\{y\in[0,1)^m:\rho(\Latt_y)>\ee^m\}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Denote the $i$th correlation by $Y_i^*$, starting at $i=0$. Retain only the integer vector with coordinates
+\[
+ Z_d=\sum_{\ell=0}^{10}2^\ell
+       (Y^*_{(2\ell+1)m+d}-Y^*_{2\ell m+d}),\qquad 0\le d<m.
+\]
+Equal outputs give equal vectors. Write $e(t)=\ee^{2\pi\ii t}$ and
+$y\cdot Z=\sum_j X_j\sum_k w_{jk}V_k$.
+Let $u$ be the representative of $k-j$ in $\{0,\ldots,n-1\}$ modulo $n$. Then
+\[
+ w_{jk}=
+ \begin{cases}
+ (2\epsilon-1)2^\ell y_d,& u=(2\ell+\epsilon)m+d,\\
+ 0,& u\ge22m ,
+ \end{cases}
+\]
+where $\ell,d$ have the ranges just indicated and $\epsilon\in\{0,1\}$.
+By character orthogonality and independence,
+\begin{equation}\label{e:torus}
+ \cc_s\le\int_{[0,1)^m}\E_V\abs{\E_X e(y\cdot Z)}^2\dd y,\qquad
+ \abs{\E_X e(y\cdot Z)}^2
+ =\prod_{j=0}^{n-1}\left|\frac{1+e(\sum_k w_{jk}V_k)}{2}\right|^2.
+\end{equation}
+
+\smallskip
+\noindent\emph{Selection of the bits.}
+For $0\le g<r$ put $o_g=24mg$. In group $g$ select the indices
+\begin{align*}
+ j&=o_g+2m(5-p)+i &&\text{in }X,\\
+ k&=o_g+2m(5+q)+m+i' &&\text{in }V,
+\end{align*}
+where $0\le p,q\le5$ and $0\le i,i'<m$. For such a pair,
+$k-j=2m(p+q)+m+i'-i$, so
+\[
+ w_{jk}=2^{p+q}(T_y)_{i'i}.
+\]
+Indeed, $(T_y)_{i'i}=y_{i'-i}$ for $i'\ge i$ and $-y_{m+i'-i}$ for $i'<i$.
+Moreover no selected index $j$ in a later group interacts with any selected index $k$ in an earlier one. In that case $k<j$ and
+\[
+ n+k-j\ge n-24m(r-1)+11m-(11m-1)>22m.
+\]
+
+Drop all unselected $X$ factors in \eqref{e:torus}, which can only increase the product. Average successively over the selected $V$ bits of groups $0,1,\ldots,r-1$. At each step the remaining later factors are independent of those bits. Within the current group, for each $i$ combine the six $X$ bits with weights $2^p$, and likewise the six $V$ bits at $i'$ with weights $2^q$. This encodes the two selections by independent uniform vectors $a,b$ in
+$\bx=\{0,\ldots,63\}^m$. The average of the current product of factors is therefore
+\begin{equation}\label{e:block}
+ 64^{-3m}\sum_{b\in\bx}
+ \left|\sum_{a\in\bx} f(a)e(b\cdot T_y a)\right|^2,
+\end{equation}
+where $\abs{f(a)}=1$. The other $V$ bits enter only through $f$.
+
+\smallskip
+\noindent\emph{A uniform bound.}
+Center the range of each $b$ coordinate by subtracting $32$ and absorb the resulting phase into $f$. On this centered box,
+$1\le\ee^{m/4}\exp(-\pi\norm b^2/S^2)$, since $\pi/16<1/4$.
+Majorize the indicator accordingly and extend the sum over $b$ to $\Z^m$. On expanding the square, use the Gaussian Fourier series identity
+\[
+ \sum_{b\in\Z^m}\ee^{-\pi\norm b^2/S^2} e(b\cdot x)
+ =S^m\sum_{k\in\Z^m}\ee^{-\pi S^2\norm{x-k}^2}.
+\]
+This follows by computing the Fourier coefficients of the periodized Gaussian. Its right side is nonnegative, so we may bound the phase factors $f(a)\overline{f(a')}$ by one in absolute value. The number of pairs with $a-a'=d$ is
+\[
+ \prod_i (64-\abs{d_i})_+\ \le\
+ 64^m\ee^{-\pi\norm d^2/S^2},
+\]
+since $1-u\le\ee^{-u}$ and $\pi d_i^2/S^2\le |d_i|/64$ for $|d_i|\le64$.
+Consequently \eqref{e:block} is at most
+\[
+ \left(\frac{\ee^{1/4}S}{64^2}\right)^m
+ \sum_{d,k\in\Z^m}\exp\left(-\pi\left(
+ \norm d^2/S^2+S^2\norm{k-T_y d}^2\right)\right)
+ =\left(\frac{\ee^{1/4}}{32}\right)^m\rho(\Latt_y).
+\]
+If $\rho(\Latt_y)\le\ee^m$, this is at most $\ee^{-2m}$ since $\ee^{13/4}<32$.
+The bound is uniform in the other bits. Iteration gives the first term of \eqref{e:project}, and we use the bound one on the exceptional set.
+\end{proof}

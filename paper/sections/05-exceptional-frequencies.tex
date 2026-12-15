@@ -1,0 +1,68 @@
+\section{The exceptional frequencies}\label{s:exception}
+Here the specific symmetry of \eqref{e:lattice} becomes useful.
+
+\begin{proposition}\label{p:exception}
+For every power of two $m\ge2$,
+\[
+ \abs{\{y\in[0,1)^m:\rho(\Latt_y)>\ee^m\}}
+ \le (\ee^{18}/\sqrt m)^m.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Invariant subspaces.}
+Let $K=\Q[z]/(z^m+1)$ and $\OO=\Z[z]/(z^m+1)$. The polynomial is the $2m$th cyclotomic polynomial. It is irreducible by Eisenstein at two after translation by one. Moreover $\OO$ is the full ring of integers. Indeed, the discriminant of the power basis has absolute value $m^m$ by the derivative formula. The only possible prime divisor of the index is two, and the translated Eisenstein polynomial excludes it by Dedekind's index criterion \cite{Dedekind}.
+
+Multiplication by $z$ in the monomial basis is an orthogonal signed shift of order $2m$. Acting simultaneously on both components it preserves $\Latt_y$, as all multiplications $T_y$ commute with this shift. If $y$ is exceptional, use Lemma~\ref{l:reverse} with $d=2m$. The real linear map
+\[
+ L_y(a,b)=(a/S,S(b-T_y a))
+\]
+is invertible and intertwines the shifts. The inverse image of $W$ is spanned over $\R$ by integer vectors. Their rational span in $K^2$ is invariant under $z$, hence is a $K$-subspace. If this were $K^2$, the covolume would be one, and if it were the vertical line, the covolume would be $S^m$. Both are impossible. Thus for some $\alpha\in K$ it is the line $b=\alpha a$.
+
+\smallskip
+\noindent\emph{Denominators.}
+Write $I_\alpha=\{a\in\OO:\alpha a\in\OO\}$, a nonzero integral ideal, and $\normI(I)=[\OO:I]$. In real coefficient coordinates define
+\[
+ J(u)=\int_{\R^m}\exp\left(-\pi\left(
+ \norm a^2/S^2+S^2\norm{T_u a}^2\right)\right)\dd a .
+\]
+On the line the map from $a$ to $L_y(a,\alpha a)$ has volume factor
+$1/J(y-\alpha)$, by Gaussian integration in its image with induced Euclidean measure. Since the allowed $a$ are exactly $I_\alpha$, we have
+\begin{equation}\label{e:den}
+ \covol_W(\Gamma)=\frac{\normI(I_\alpha)}{J(y-\alpha)}<1 .
+\end{equation}
+Here each element of $K$ is also used for its vector of rational coefficients.
+
+Bound the indicator in \eqref{e:den} by $(J(y-\alpha)/\normI(I_\alpha))^4$ and sum over $\alpha\in K$. Adding an element of $\OO$ to $\alpha$ leaves the denominator ideal unchanged. The translates of the unit cube by $\OO$ tile coefficient space. Integrating and grouping the nonnegative terms, we bound the exceptional measure by
+\begin{equation}\label{e:mass}
+ \left(\sum_{\alpha\in K/\OO}\normI(I_\alpha)^{-4}\right)
+ \int_{\R^m}J(u)^4\dd u .
+\end{equation}
+For a given $I$, the classes in the sum with $I_\alpha=I$ lie in $I^{-1}/\OO$. This has cardinality $\normI(I)$, by multiplicativity of ideal norms applied to $(c)I^{-1}$ and $I$ for any nonzero $c\in I$. Unique factorization of nonzero ideals therefore gives
+\[
+ \sum_{\alpha\in K/\OO}\normI(I_\alpha)^{-4}\le
+ \sum_{0\ne I\subseteq\OO}\normI(I)^{-3}
+ \le\prod_{p\ {\rm prime}}(1-p^{-3})^{-m}=\zeta(3)^m.
+\]
+Indeed at most $m$ prime ideals lie above a rational prime $p$ and each has norm at least $p$.
+
+\smallskip
+\noindent\emph{The real integral.}
+Write $\ell=m/2$ and let $\sigma_j$, $1\le j\le\ell$, evaluate a polynomial at one root in each conjugate pair of roots of $z^m+1$.
+The real map
+\[
+ u\longmapsto (\xi_j)_{j=1}^\ell,\qquad \xi_j=\sigma_j(u)/\sqrt\ell,
+\]
+is an isometry onto $\C^\ell$ with its usual real Euclidean measure. In fact the sum of squared moduli over all $m$ roots is $m\norm u^2$ by orthogonality. In these coordinates $T_u$ multiplies coordinate $j$ by $\sqrt\ell\,\xi_j$. Consequently
+\[
+ J(u)=\prod_{j=1}^\ell\big(S^{-2}+S^2\ell\abs{\xi_j}^2\big)^{-1}.
+\]
+Using polar coordinates separately in each plane yields
+\[
+ \int_{\R^m}J(u)^4\dd u
+ =\left(\int_0^\infty\frac{2\pi t\dd t}{(S^{-2}+S^2\ell t^2)^4}\right)^\ell
+ =\left(\frac{\pi S^4}{3\ell}\right)^\ell.
+\]
+Combining with \eqref{e:mass} proves the assertion, as
+$\zeta(3)\sqrt{2\pi/3}\,S^2<2^{16}<\ee^{18}$.
+\end{proof}

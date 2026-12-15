@@ -1,0 +1,231 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Entropy of partial circulant products and binary Toeplitz matrices
+  description: The first floor(10 n / log n) cyclic correlations of independent uniform binary strings
+    have at least n/10 bits of conditional entropy on average given either string. A fixed binary
+    Toeplitz matrix with high output entropy follows.
+  authors:
+    - yxchen-leo
+  license: Apache-2.0
+  responsible_maintainers:
+    - yxchen-leo
+sources:
+  - title: Entropy of partial circulant products and binary Toeplitz matrices
+    authors:
+      - Chen Yanxi
+    type: article
+    id: output/pdf/CirculantEntropy.pdf
+    relationship: formalizes
+    note: Manuscript version 1.0.0. The article is separate from the software license. See the statement
+      map below.
+  - title: A conjecture about the entropy of matrix vector products
+    authors:
+      - user45564
+    id: https://mathoverflow.net/questions/176987
+    type: web-post
+    relationship: formalizes
+    note: Strengthened to conditional entropy and all qualifying sizes.
+  - title: The complexity of computation in bit streams
+    authors:
+      - Raphael Clifford
+      - Markus Jalsenius
+      - Benjamin Sach
+    id: https://arxiv.org/abs/1504.00834
+    type: article
+    location: Conjecture 1, page 16
+    relationship: formalizes
+    note: The formalized matrix conjecture is used for the online application. The cell-probe model
+      is treated on paper.
+  - title: Strongly log-concave measures and lattices
+    id: https://arxiv.org/abs/2610.29238v2
+    type: article
+    location: Section 3
+    relationship: background
+  - title: An inequality for Gaussians on lattices
+    id: https://arxiv.org/abs/1502.04796
+    type: article
+    relationship: background
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/100744
+    relationship: adapts
+    note: Original formal statement.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/195433
+    relationship: adapts
+    note: Binary projection for the small range.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/294562
+    relationship: builds-on
+    note: Separate platform submission proving the unconditional assertion.
+  - id: https://github.com/yxchen-leo/open-math-agents/tree/f0a8800c243a1bc236d7a6d1bc4bce30c9a48bf0/research/mo-176987/
+    relationship: builds-on
+    note: Standalone predecessor. The present edition reorganizes its code into modules, upgrades
+      Lean and adds the paper-specific interface. See docs/contributions.md.
+classification:
+  arxiv:
+    - cs.IT
+    - cs.DS
+  msc2020:
+    - 94A17
+    - 60B20
+    - 11H06
+    - 68Q17
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - GPT-6
+      tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
+        separate credit.
+  notes: OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature
+    searches and manuscript drafting. Earlier contributions are documented in the sources and docs/contributions.md.
+status:
+  scope: Theorems 1.1 and 1.2, including all larger row counts, the average bound and the fixed
+    binary Toeplitz matrix. The cell-probe corollary has a separate paper proof. The three intentional
+    proof obligations in Challenge.lean are separate from the solution and excluded from the proof
+    counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: CirculantClaim.conditional_bound
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: CirculantClaim.matrix_exists
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: CirculantClaim.matrix_average
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+fidelity:
+  divergences: Conditioning means an average over the known string. The row count uses natural logarithms,
+    while entropy and the Toeplitz width use binary logarithms. Widths are rounded down. Products
+    are integer-valued. Lean also checks real-valued products. The proof of Corollary 7.1 about
+    the computational model is outside Lean.
+review:
+  status: agent-reviewed
+  notes: Reconstruction and statement checks by Codex. Independent mathematical review and priority
+    assessment remain open.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, both row thresholds and both conditionings
+      lean: CirculantClaim.conditional_bound
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.2, existence and both lower bounds
+      lean: CirculantClaim.matrix_exists
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.2, random first row
+      lean: CirculantClaim.matrix_average
+      module: lean/Solution.lean
+      status: proved
+    - source: MathOverflow 176987, original unconditional bound
+      lean: OMA.solution
+      module: lean/CirculantEntropy/Entropy.lean
+      status: proved
+    - source: Unconditional entropy for n at least two
+      lean: entropy_all_n
+      module: lean/CirculantEntropy/Entropy.lean
+      status: proved
+    - source: Section 4, invariant Gaussian mass bound
+      lean: SmallMass.reverse
+      module: lean/CirculantEntropy/Gaussian.lean
+      status: proved
+    - source: Section 5, count of ideals
+      lean: CountIdeals.bound
+      module: lean/CirculantEntropy/Ideals.lean
+      status: proved
+    - source: Section 5, exceptional frequencies
+      lean: Negacyclic.Frame.exceptional
+      module: lean/CirculantEntropy/Exceptional.lean
+      status: proved
+    - source: Section 6, collision control
+      lean: Osc.pair_bound
+      module: lean/CirculantEntropy/Fourier.lean
+      status: proved
+    - source: Theorem 1.1, threshold s0
+      lean: Circulant.Conditional.all_n
+      module: lean/CirculantEntropy/ConditionalEntropy.lean
+      status: proved
+    - source: Equation (1.4), collision estimate
+      lean: Circulant.Conditional.fewer_collisions
+      module: lean/CirculantEntropy/ConditionalEntropy.lean
+      status: proved
+    - source: Theorem 1.1, threshold s1 for log n greater than 250
+      lean: Circulant.Conditional.fewer_rows
+      module: lean/CirculantEntropy/ConditionalEntropy.lean
+      status: proved
+    - source: Theorem 1.1, exchange of conditioning variables
+      lean: Circulant.Conditional.interchange
+      module: lean/CirculantEntropy/ConditionalEntropy.lean
+      status: proved
+    - source: Partial rows, exact cutoff
+      lean: Circulant.Conditional.cutoff
+      module: lean/CirculantEntropy/PartialRows.lean
+      status: proved
+    - source: Partial rows, original size range
+      lean: Circulant.Conditional.source
+      module: lean/CirculantEntropy/PartialRows.lean
+      status: proved
+    - source: Entropy unchanged by the real embedding
+      lean: Circulant.Conditional.real_agrees
+      module: lean/CirculantEntropy/RealProduct.lean
+      status: proved
+    - source: Real matrix interpretation
+      lean: Circulant.Conditional.real_bound
+      module: lean/CirculantEntropy/RealProduct.lean
+      status: proved
+    - source: Theorem 1.2, average bound
+      lean: BinaryToeplitz.average
+      module: lean/CirculantEntropy/Toeplitz.lean
+      status: proved
+    - source: Section 7, fixing the first row
+      lean: BinaryToeplitz.fixed_row
+      module: lean/CirculantEntropy/Toeplitz.lean
+      status: proved
+    - source: Conjecture 1 of Clifford, Jalsenius and Sach
+      lean: BinaryToeplitz.conjecture_one
+      module: lean/CirculantEntropy/Toeplitz.lean
+      status: proved
+    - source: Section 7, all admissible heights
+      lean: BinaryToeplitz.all_heights
+      module: lean/CirculantEntropy/Toeplitz.lean
+      status: proved
+    - source: Theorem 1.1, both size ranges
+      lean: EntropyPaper.correlations
+      module: lean/CirculantEntropy/EntropyTheorems.lean
+      status: proved
+    - source: Theorem 1.2, chosen matrix and both bounds
+      lean: EntropyPaper.toeplitz
+      module: lean/CirculantEntropy/EntropyTheorems.lean
+      status: proved
+    - source: Corollary 7.1
+      status: not-formalized
+      note: Paper proof for zero-error online computation under the stated memory assumptions.
+    - source: Section 8, small example
+      status: not-formalized
+      note: Exact finite enumeration in computations/finite.py.
+acknowledgements: trnorga (formal statement), para1lel (binary projection and finite Fourier arguments),
+  wtho704 (related Fourier proposal), domotorp (early collision idea). The paper records the Gaussian
+  and information transfer sources.
+repository:
+  role: substantive-development

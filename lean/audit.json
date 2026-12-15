@@ -1,0 +1,131 @@
+{
+  "modules": [
+    {
+      "module": "CirculantEntropy.Definitions",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Gaussian",
+      "imports": [
+        "CirculantEntropy.Definitions"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Packing",
+      "imports": [
+        "CirculantEntropy.Gaussian"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.SignedShift",
+      "imports": [
+        "CirculantEntropy.Packing"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Ideals",
+      "imports": [
+        "CirculantEntropy.Packing"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Exceptional",
+      "imports": [
+        "CirculantEntropy.SignedShift",
+        "CirculantEntropy.Ideals"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Fourier",
+      "imports": [
+        "CirculantEntropy.Exceptional"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Binary",
+      "imports": [
+        "CirculantEntropy.Definitions"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Entropy",
+      "imports": [
+        "CirculantEntropy.Fourier",
+        "CirculantEntropy.Binary"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ConditionalEntropy",
+      "imports": [
+        "CirculantEntropy.Entropy"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.PartialRows",
+      "imports": [
+        "CirculantEntropy.ConditionalEntropy"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.RealProduct",
+      "imports": [
+        "CirculantEntropy.PartialRows"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.Toeplitz",
+      "imports": [
+        "CirculantEntropy.ConditionalEntropy"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.EntropyTheorems",
+      "imports": [
+        "CirculantEntropy.RealProduct",
+        "CirculantEntropy.Toeplitz"
+      ]
+    },
+    {
+      "module": "CirculantEntropy",
+      "imports": [
+        "CirculantEntropy.EntropyTheorems"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "CirculantEntropy"
+      ]
+    },
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "OMA.solution",
+    "entropy_all_n",
+    "SmallMass.reverse",
+    "CountIdeals.bound",
+    "Negacyclic.Frame.exceptional",
+    "Osc.pair_bound",
+    "Circulant.Conditional.all_n",
+    "Circulant.Conditional.fewer_collisions",
+    "Circulant.Conditional.fewer_rows",
+    "Circulant.Conditional.interchange",
+    "Circulant.Conditional.cutoff",
+    "Circulant.Conditional.source",
+    "Circulant.Conditional.real_agrees",
+    "Circulant.Conditional.real_bound",
+    "BinaryToeplitz.average",
+    "BinaryToeplitz.fixed_row",
+    "BinaryToeplitz.conjecture_one",
+    "BinaryToeplitz.all_heights",
+    "EntropyPaper.correlations",
+    "EntropyPaper.toeplitz"
+  ]
+}
