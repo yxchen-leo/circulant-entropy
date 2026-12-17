@@ -1,6 +1,6 @@
 # Entropy of partial circulant products and binary Toeplitz matrices
 
-**Chen Yanxi** · Manuscript dated 15 December 2026 · 11 pages
+**Chen Yanxi** · Manuscript dated 15 December 2026 · Typeset 18 December 2026 · 12 pages
 
 [Read the paper](output/pdf/CirculantEntropy.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
 
