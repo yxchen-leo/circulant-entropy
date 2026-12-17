@@ -25,18 +25,27 @@
   },
   "archive": {
     "name": "CirculantEntropy-arXiv.zip",
-    "sha256": "a9c801adc98a0ebb9606ff057129f71af63bba776249f621995dd92b038a5449",
+    "sha256": "d84cfb74426b4c4d325d414bb6542f8d5b5675990dcd26e909bc5afc86b913cf",
     "entries": 44
+  },
+  "layout": {
+    "date": "2026-12-18",
+    "page_size": "US Letter",
+    "pages": 12,
+    "measurement_dpi": 144,
+    "minimum_required_mm": 25.4,
+    "includes_headers_and_footers": true,
+    "log": "verification/paper.log"
   },
   "sha256": {
     ".gitattributes": "a866d1ff36f2955bbdf110340414fc8eaf16e110241b48df1b038e5f1df0a15a",
     ".github/workflows/verification.yml": "f03388fab4e1e5d8b928226261e4151764f82894aa3e847a930af69550d1e517",
     ".gitignore": "3e2c93fcedafebe856cadfa554c7e0174a3b1ff621ec76848f3efa36b075bd07",
     "CITATION.cff": "3e35c510935106fe7bb8678d09561d7e5cb35e95deb04fbbf61f0341b1ffa36e",
-    "HISTORY.md": "b028ebe12aefbd34da63b628893326260045c93f92684b86738d63e6802bcb8a",
+    "HISTORY.md": "e078a8b6c9a747621480d85d8cd901fe9298bf8209fdc5e3cda25d49c3678add",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "ce657cf8ddc51fb08d10873a3125018161f2319a6836ffd92f51cfd89da778e4",
-    "README.md": "b5e37eff83eedfa93849fb87a1d76edc70e50e4a5c25818d0264db14dca52552",
+    "README.md": "2c2749270cb1b39beddda59b6c48225ba99ed6ac49a5d4e0aff44da20f8b75ea",
     "citation.bib": "4f0aee17437a15bdfcbea3d1277de63dfe5cbf879dd346c2a5dd715518073b1d",
     "computations/README.md": "d175b9ec1fe4997f113b5b95e23d90ec256a7630b10f14d29b1cbcb4e6f2bb84",
     "computations/expected.txt": "239f361faaf0b6c912aebff06dc0b019a43a2e5e891cb4d61bb72e1fb6ebbb27",
@@ -70,9 +79,9 @@
     "lean/lake-manifest.json": "07d481a37461ab18b1fb35b35b2a5ba2dee8d6630d5b8e5de8fe4088b197e919",
     "lean/lakefile.toml": "216d5663e1b9d7452713379dd2930c7e55bfa4fb66ea9e1663c3b033ab96a36c",
     "lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "output/pdf/CirculantEntropy.pdf": "c2a7be43d43228a879d56406242c0a8cba927f87dc9a07330c399674b16af968",
-    "paper/README.md": "36198fa66a21acbeba9dcfaa537fea702d2f0908472cb2e4c49484f63d4ff327",
-    "paper/macros.tex": "881c2d7af273dba83c6ff389b8185ebc874bff11995bd1e318d65e2992b734aa",
+    "output/pdf/CirculantEntropy.pdf": "4bf39d9cbe3086fd77670f6b93a9d9f06ed000632a1393f0a57ca8d30db29e67",
+    "paper/README.md": "0d7c6217667b56a74588b65422de003bd7efa2efeae008ed2dfe901776126b8e",
+    "paper/macros.tex": "a66f201894b8c47ea91861b0d0d23b798f6ecde2749f82cec5c1bfd2056c8f4b",
     "paper/main.tex": "3357451ad1ac4165ebd02dbf56a4551940d52593b424d643d55e98794a36c2ea",
     "paper/references.tex": "da366bb81c7606f1b79eca805fd6f30dbb1d058bcfcc8ea47d0f817cae12ffc6",
     "paper/sections/01-correlations.tex": "d8059a0f83de72568130dfd7297999add9345abc43e28d9314b50a0c1df6a9c3",
@@ -89,12 +98,13 @@
     "scripts/check_comparator.py": "ac3b44da8e69254fcf657b4be8dd0323b5a4b052db329c95ff37d97fc28d9403",
     "scripts/check_computations.py": "815f401cb2750bf48efb4de3c11b93e74d0044c2e3a58e0f74ef2cff7151908e",
     "scripts/check_lean.py": "99c6a92d96e9a57128833207ac8de3e5fc82214e3ed2bbe52b8bc51f05dbc887",
+    "scripts/check_pdf.py": "4f42852c7be6dbd52b787bd96567ccbcd55d8a3fa81c5e336d3b22d7dc16a45d",
     "scripts/package_arxiv.py": "488761fb67a171996234d6182e29542fefdf547ea91a5ad7dac84a9e6b97368e",
     "scripts/verify_all.py": "18db3fd9e7b45eb0fb0b189349c1801fd3ff69304f47e069c07a48c9b4cb9f55",
     "scripts/verify_release.py": "21b0a34c3a21adb86591f68d2ff5a6816f8aef5da631186d1192fb44c7ba72de",
-    "verification/README.md": "76dc15e313100c5cf67db3de66af918387647aadbb610b66394a9edd165b008d",
+    "verification/README.md": "ca246811368873e9ac60d4a7b29e4befd518aacae3bb558424a3c6de63f4e8ec",
     "verification/computations.log": "d3a18f942b42855c217b71ead0ea9bc0c2215b63ce97d42656b13c15de3fac75",
     "verification/lean.log": "5dadaa751ef178d4675bf4ee8f75ea27b112ee604ec77826bdf82d1da046be8d",
-    "verification/paper.log": "a19e7d28fd26988f86588040fe36e8c412468a14dcabe8518693164f6e5ec275"
+    "verification/paper.log": "a7bc838dfcdbb80d7d20f509d4900309ac43747370d80f6ef0c5b529c73cd720"
   }
 }

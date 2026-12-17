@@ -1,6 +1,47 @@
-PASS tectonic CirculantEntropy.pdf (158439 bytes)
+PASS tectonic CirculantEntropy.pdf (136199 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic CirculantEntropy.pdf (158439 bytes)
+PASS tectonic CirculantEntropy.pdf (136199 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP CirculantEntropy-arXiv.zip 44 files SHA256 a9c801adc98a0ebb9606ff057129f71af63bba776249f621995dd92b038a5449
+ZIP CirculantEntropy-arXiv.zip 44 files SHA256 d84cfb74426b4c4d325d414bb6542f8d5b5675990dcd26e909bc5afc86b913cf
+
+Layout check on 18 December 2026
+PASS pdfLaTeX (TeX Live 2025) compiled the extracted ZIP in three passes.
+PASS Local arXiv TeX preflight identified a single main.tex and all 33 ancillary files.
+The local parser used Windows path normalization and two TeX Live search trees.
+PASS All 28 numbered labels and 11 bibliography keys match the previous edition.
+PASS Both PDF builds have embedded fonts, extractable text and the same 13 distinct external links.
+PASS The margin check rejected the earlier PDF on page 2.
+Published PDF SHA-256 4bf39d9cbe3086fd77670f6b93a9d9f06ed000632a1393f0a57ca8d30db29e67
+
+Published PDF
+US Letter, 12 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.22  30.87  49.57  26.46
+02  31.04  30.69  28.58  34.40
+03  31.04  30.69  28.58  43.74
+04  31.04  30.69  28.58  34.75
+05  31.04  30.69  28.58  32.81
+06  31.04  30.69  28.58  40.57
+07  31.22  30.69  28.58  40.39
+08  31.04  30.69  28.58  44.98
+09  31.04  30.69  28.58  44.27
+10  31.04  30.69  28.58  50.27
+11  31.22  30.69  28.58  52.21
+12  31.57  30.87  28.58  155.75
+All page margins passed, including the running heads and page numbers.
+
+Fresh pdfLaTeX build from the archive
+US Letter, 12 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.04  31.04  49.57  26.46
+02  31.04  30.69  28.58  38.45
+03  31.04  30.87  28.58  46.21
+04  31.04  30.87  28.58  35.10
+05  31.04  30.87  28.58  37.22
+06  31.04  30.87  28.58  49.57
+07  31.04  30.69  28.58  40.04
+08  31.04  30.87  28.58  65.79
+09  31.04  30.87  28.58  44.27
+10  31.04  30.69  28.58  50.27
+11  31.22  30.69  28.58  56.80
+12  31.57  30.87  28.58  159.98
+All page margins passed, including the running heads and page numbers.
