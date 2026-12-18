@@ -2,9 +2,15 @@
 
 **Chen Yanxi** · Manuscript dated 15 December 2026 · Typeset 18 December 2026 · 12 pages
 
-[Read the paper](output/pdf/CirculantEntropy.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Read the paper](output/pdf/CirculantEntropy.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/circulant-entropy/releases)
 
-Let $X,V$ be independent uniform binary strings of length $n\ge 2$. Write $Y_s$ for $s$ consecutive cyclic correlations, with ordinary integer sums. Theorem 1.1 gives
+Let $X,V$ be independent uniform binary strings of length $n\ge 2$. For a positive integer $s$, let $Y_s$ consist of $s$ consecutive cyclic correlations,
+
+$$
+Y_s=\left(\sum_{j=0}^{n-1}X_j V_{j+i}\right)_{0\le i\lt s}.
+$$
+
+Subscripts are read modulo $n$. The sums are over the integers, and rows repeat when $s\gt n$. Theorem 1.1 gives
 
 $$
 H(Y_s)\ge H(Y_s\mid V)=H(Y_s\mid X)\ge n/10
@@ -12,7 +18,7 @@ $$
 
 in bits whenever $s\ge\lfloor 10n/\log n\rfloor$. For $\log n>250$ it suffices to take $s\ge\lfloor 15n/(2\log n)\rfloor$. These row thresholds use natural logarithms. Conditional entropy averages over the known string.
 
-For $h\ge2$ and $n=\lfloor h\log_2 h\rfloor$, Theorem 1.2 gives a binary Toeplitz matrix of height $h$ and width $n$ with $H(MV)\ge n/150\ge h\log_2 h/300$. The first inequality holds on average over a uniform circulant first row. See the [MathOverflow question](https://mathoverflow.net/questions/176987) and [Conjecture 1 of Clifford, Jalsenius and Sach](https://arxiv.org/pdf/1504.00834#page=16).
+For $h\ge2$ and $n=\lfloor h\log_2 h\rfloor$, Theorem 1.2 gives a binary Toeplitz matrix of height $h$ and width $n$ with $H(MV)\ge n/150\ge h\log_2 h/300$. The lower bound $n/150$ also holds on average over the choice of a uniform circulant first row, independently of $V$. See the [MathOverflow question](https://mathoverflow.net/questions/176987) and [Conjecture 1 of Clifford, Jalsenius and Sach](https://arxiv.org/pdf/1504.00834#page=16).
 
 ## Reading the proof
 

@@ -41,12 +41,12 @@
     ".gitattributes": "a866d1ff36f2955bbdf110340414fc8eaf16e110241b48df1b038e5f1df0a15a",
     ".github/workflows/verification.yml": "f03388fab4e1e5d8b928226261e4151764f82894aa3e847a930af69550d1e517",
     ".gitignore": "3e2c93fcedafebe856cadfa554c7e0174a3b1ff621ec76848f3efa36b075bd07",
-    "CITATION.cff": "3e35c510935106fe7bb8678d09561d7e5cb35e95deb04fbbf61f0341b1ffa36e",
-    "HISTORY.md": "e078a8b6c9a747621480d85d8cd901fe9298bf8209fdc5e3cda25d49c3678add",
+    "CITATION.cff": "94dc1ad7080e05a16ed97cb3965c2a407a07f3fbe4f1183a7acfbf6186842f69",
+    "HISTORY.md": "c52142adcdd6f242d404a2b9e7b3be884a7ac45c3224df294c0582b98ba0af5d",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "ce657cf8ddc51fb08d10873a3125018161f2319a6836ffd92f51cfd89da778e4",
-    "README.md": "2c2749270cb1b39beddda59b6c48225ba99ed6ac49a5d4e0aff44da20f8b75ea",
-    "citation.bib": "4f0aee17437a15bdfcbea3d1277de63dfe5cbf879dd346c2a5dd715518073b1d",
+    "README.md": "5ee750e9e3191954080523ffac4f1c3e7da3195fda80639d763fb3f1d6f7a62c",
+    "citation.bib": "9747c71ca28c8459163d385b5926b3ee5afa8c6bb05dfa51b0642005f0921409",
     "computations/README.md": "d175b9ec1fe4997f113b5b95e23d90ec256a7630b10f14d29b1cbcb4e6f2bb84",
     "computations/expected.txt": "239f361faaf0b6c912aebff06dc0b019a43a2e5e891cb4d61bb72e1fb6ebbb27",
     "computations/finite.py": "51676809aaccc7b6ba2675b6913e54620a7a11d5a9450ec0406c6b2c7f17eaa9",
@@ -102,9 +102,10 @@
     "scripts/package_arxiv.py": "488761fb67a171996234d6182e29542fefdf547ea91a5ad7dac84a9e6b97368e",
     "scripts/verify_all.py": "18db3fd9e7b45eb0fb0b189349c1801fd3ff69304f47e069c07a48c9b4cb9f55",
     "scripts/verify_release.py": "21b0a34c3a21adb86591f68d2ff5a6816f8aef5da631186d1192fb44c7ba72de",
-    "verification/README.md": "ca246811368873e9ac60d4a7b29e4befd518aacae3bb558424a3c6de63f4e8ec",
+    "verification/README.md": "204ca78d1b169535287510fd966c581493be515087ac3f97315089a0dca122d6",
     "verification/computations.log": "d3a18f942b42855c217b71ead0ea9bc0c2215b63ce97d42656b13c15de3fac75",
     "verification/lean.log": "5dadaa751ef178d4675bf4ee8f75ea27b112ee604ec77826bdf82d1da046be8d",
     "verification/paper.log": "a7bc838dfcdbb80d7d20f509d4900309ac43747370d80f6ef0c5b529c73cd720"
-  }
+  },
+  "repository_release": "v1.0.1"
 }

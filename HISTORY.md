@@ -1,5 +1,9 @@
 # Version history
 
+## Repository release v1.0.1 · 18 December 2026
+
+Specify the cyclic indexing and the meaning of repeated output rows. Distinguish the conditional entropy bound from the existence of a fixed Toeplitz matrix. The manuscript and proof sources are unchanged from the 18 December layout update.
+
 ## Typesetting update · 18 December 2026
 
 - The 12-page PDF leaves at least one inch of clear space on each side, including above the running title and below the page number. The abstract, notes, running heads and references use 10-point type.
