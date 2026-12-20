@@ -19,8 +19,7 @@ row, and conjectures:
 
   For all sufficiently large `n`, if `m = ⌊10 n / ln n⌋` then `H(N) ≥ n / 10`.
 
-(The constant `10` is described in the question as arbitrary, but large; no answer on the page
-settles the conjecture.)
+(The constant `10` is described in the question as arbitrary, but large.)
 
 Modelling choices:
 
@@ -34,8 +33,10 @@ Modelling choices:
   `-∑ p log₂ p` over the values taken, with the term of a value of probability `0` omitted; every
   value in the image has positive probability, so summing over the image is faithful.
 * `⌊10 n / ln n⌋` is natural logarithm, as in the question; `⌊ ⌋₊` is the floor as a natural
-  number. For `n ≥ 2` the hypothesis `m < n` of the question, and the nonvanishing of the
-  logarithm, are automatic at the sizes covered by the existential quantifier over `N`.
+  number. For `n ≥ 2` the logarithm is positive. The strict inequality
+  `m < n` holds exactly for `n ≥ 22027`. The binder `N` below is unused in the
+  catalogue source. The stronger statement consequently also includes repeated
+  rows. See PartialRows and SourceComparison for the cutoff and implication.
 -/
 
 namespace OMA.S_mo_176987
@@ -68,8 +69,7 @@ noncomputable def entropy {Ω α : Type*} [Fintype Ω] [DecidableEq α] (X : Ω 
       ((fibre X a : ℝ) / (Fintype.card Ω : ℝ)) *
         (Real.log ((fibre X a : ℝ) / (Fintype.card Ω : ℝ)) / Real.log 2)
 
-/-- The conjecture of the question: for all sufficiently large `n`, the entropy of `N = M v` is at
-least `n / 10` when `m = ⌊10 n / ln n⌋`. -/
+/-- The catalogue quantifies over every n ≥ 2. We preserve its unused binder N. -/
 def FullStatement : Prop :=
     ∃ N : ℕ, ∀ (n : ℕ) (hn : 2 ≤ n),
       (n : ℝ) / 10 ≤
