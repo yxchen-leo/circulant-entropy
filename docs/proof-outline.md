@@ -2,7 +2,7 @@
 
 ## Correlations and collisions
 
-[Section 1](../paper/sections/01-correlations.tex) conditions on one string and compares two independent copies of the other. Jensen's inequality turns the averaged collision probability into an entropy lower bound. Reflection exchanges the two conditioning variables. Appending rows preserves the lower bound.
+[Section 1](../paper/sections/01-correlations.tex) conditions on one string and compares two independent copies of the other. By Jensen's inequality the conditional entropy is at least the negative binary logarithm of the averaged collision probability. Reflection exchanges the two conditioning variables. Appending rows preserves the lower bound.
 
 ## Three ranges
 
@@ -12,7 +12,7 @@
 
 ## The Toeplitz application
 
-[Section 7](../paper/sections/07-toeplitz.tex) partitions the rows into at most fifteen blocks. Conditional subadditivity and cyclic symmetry give a lower bound on average over first rows. Fixing a suitable first row produces a single matrix. The online computation model and Corollary 7.1 are proved on paper.
+[Section 7](../paper/sections/07-toeplitz.tex) partitions the rows into fifteen blocks of equal length. Conditional subadditivity and cyclic symmetry give a lower bound on average over first rows. Fixing a suitable first row produces a single matrix. At each of the heights used for online convolution the chosen matrix has an integral width without rounding. The [formal construction](../lean/CirculantEntropy/Online.lean) combines the matrices in a single vector. The arguments bounding the cost of a run in Corollary 7.1 are on paper.
 
 [Section 8](../paper/sections/08-verification.tex) explains differences in the intermediate arguments. The formalization uses a one-sided perturbation in the Gaussian estimate. The paper uses a derivative on a fixed subspace.
 

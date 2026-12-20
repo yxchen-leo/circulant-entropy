@@ -19,7 +19,7 @@ for the article, its TeX sources and rendered copies. The software in this
 directory is under the Apache License, Version 2.0. See LICENSE, NOTICE and
 lean/UPSTREAM-NOTICE.txt for attribution, changes and license scope.
 
-The self-contained interface is in lean/Challenge.lean. Its three placeholders
+The self-contained interface is in lean/Challenge.lean. Its 22 placeholders
 belong to the question only. The answers are in lean/Solution.lean. Each
 interface is compiled separately. The scripts need Python 3.10+, Git, and
 the Lean installation selected by lean/lean-toolchain.
@@ -37,7 +37,7 @@ statements and replays the exported proof dependencies. The second checks
 finite examples independently.
 
 Further documentation and a theorem index are available at
-https://github.com/yxchen-leo/circulant-entropy
+https://github.com/yxchen-leo/circulant-entropy/tree/v1.1.0
 """
 
 
@@ -72,7 +72,7 @@ def package(out: Path, test: bool, engine: str, cached: bool) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_STORED) as archive:
         for name in sorted(parts):
-            info = ZipInfo(name, (2026, 12, 15, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 20, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, parts[name])

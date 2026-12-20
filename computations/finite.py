@@ -83,7 +83,72 @@ def check(n):
         print("h=", h, "width=", n, "shared-row collision=", rate_h)
 
 
+
+def constants():
+    from math import comb, factorial
+    need(comb(22, 11) == 705432 and 705432**20 < 2**389, "Fourier moment")
+    # The final comparison in Section 2 is affine in q, with n <= 25q+24.
+    def slack(q):
+        return 999*(51*(q+15) - 1200) - 2000*(25*q+24)
+    need(0 < slack(1200) < slack(1201), "Finite range")
+    # A lower bound on the exponential from its Taylor polynomial.
+    def lower(x):
+        return sum(Fraction(x**j, factorial(j)) for j in range(31))
+    need(lower(Fraction(347, 500)) > 2, "log 2 < 0.694")
+    need(lower(8) > Fraction(88*250, 15), "Logarithm at 250")
+    need(Fraction(1, 250) < Fraction(4, 125), "Logarithm from 250 onwards")
+    need(Fraction(103, 250)*Fraction(15, 88) > Fraction(7, 100), "Large range")
+    need(lower(18) > 2**16, "Exceptional estimate")
+    print("PASS exact scalar checks for Sections 2, 5 and 6")
+
+
+def test_window():
+    # Two separated scales chosen to test the indexing in a small window.
+    length = 64
+    window = [None]*length
+    blocks = []
+    previous = 0
+    for e, gap in ((1, 1), (2, 6)):
+        h = 2**e
+        a = h*e
+        need(previous < gap and a+gap+h < length//2, "Gap or size")
+        previous = a+gap+h
+        row = tuple(int(j % 3 == 0) for j in range(a))
+        M = matrix(row, h)
+        inputs = list(product((0, 1), repeat=a))
+        counts = Counter(mv(M, v) for v in inputs)
+        rate = Fraction(collision(counts), len(inputs)**2)
+        need((2**a)*rate**150 <= 1, "Entropy of chosen block")
+        for i, r in enumerate(M):
+            for j, entry in enumerate(r):
+                u = length-1-a-gap-i+j
+                need(0 <= u < length and window[u] in (None, entry), "Inconsistent position")
+                window[u] = entry
+        blocks.append((a, gap, h, M, inputs))
+    F = tuple(int(bool(x)) for x in window)
+
+    def report(stream, t):
+        return sum(x*F[length-1-t+j] for j, x in enumerate(stream[:t+1]))
+
+    tested = 0
+    for a, gap, h, M, inputs in blocks:
+        for t in range(length//2):
+            stream = [int(j % 5 < 2) for j in range(length)]
+            stream[t:t+a] = [0]*a
+            times = range(t+a+gap, t+a+gap+h)
+            offset = [report(stream, k) for k in times]
+            for v in inputs:
+                stream[t:t+a] = v
+                delta = tuple(report(stream, k)-c for k, c in zip(times, offset))
+                need(delta == mv(M, v), "Window orientation")
+                tested += 1
+    need(tested == 8320, "Window test count")
+    print("N=64 heights=2,4 starts=32 window tests=", tested)
+
+
 if __name__ == "__main__":
+    constants()
+    test_window()
     for n in range(2,9):
         check(n)
     print("PASS small-size distribution tests")

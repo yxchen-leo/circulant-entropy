@@ -1,25 +1,82 @@
 \section{Checks, formal statements and provenance}\label{s:code}
 
-\subsection*{A small example}
-For $n=2$ the output repeats after two rows. Given $V=(0,0)$ its entropy is zero. If $V$ has a single one the first two outputs recover $X$, so the entropy is two bits. For $V=(1,1)$ both outputs are the sum of the two bits of $X$, with entropy $3/2$. Hence
-\[
- H(Y_{s_0(2)}\mid V)=\frac{11}{8},\qquad
- \cc_{s_0(2)}=\frac14\left(1+\frac14+\frac14+\frac38\right)=\frac{15}{32}.
-\]
-This also illustrates why one averages over the known string. The file \tx{finite.py} enumerates all pairs for $2\le n\le8$, checks the indexing in \eqref{e:out}, and computes the shared-input collision probabilities by integer counting.
+The conditional entropy in Theorem~\ref{t:main} is an average
+over a known string. The smallest example shows how much the
+entropy can vary with that string. We then describe the formal
+proofs of the two theorems and the construction in
+Section~\ref{s:application}.
 
-\subsection*{Scope of the Lean formalization}
-The \href{https://github.com/yxchen-leo/circulant-entropy}{Lean formalization} proves the entropy bounds and the Toeplitz existence assertion.
-In \tx{Definitions.lean} the first row and the input are independent uniform bit strings and the finite probabilities are defined by counting fibers. Integer coordinates embed injectively into the reals, so the entropy is the same for ordinary real matrix multiplication. The following files use these definitions.
-\begin{itemize}
-\item The shortest route to the two statements is \tx{EntropyTheorems.lean}. In the namespace \tx{EntropyPaper}, \tx{correlations} gives Theorem~\ref{t:main}, including all larger row counts in both ranges, and \tx{toeplitz} gives the full chain of bounds in Theorem~\ref{t:toe}.
-\item \tx{ConditionalEntropy.lean} proves \tx{all\_n} at $s=s_0(n)$, \tx{interchange} for reflection, and \tx{fewer\_collisions} and \tx{fewer\_rows} in the range $\log n>250$.
-\item \tx{PartialRows.lean} proves the exact cutoff $22027$ and the bound in the range of the original question. \tx{RealProduct.lean} checks the real matrix interpretation.
-\item The file \tx{Toeplitz.lean} uses the namespace \tx{BinaryToeplitz}. The results \tx{average} and \tx{fixed\_row} give the average bound and a choice of first row. The theorem \tx{conjecture\_one} gives the matrix formulation with the stated constants.
-\end{itemize}
-Among the intermediate steps, \tx{Osc.pair\_bound} controls collisions, \tx{SmallMass.reverse} treats the invariant Gaussian estimate, and \tx{Negacyclic.Frame.exceptional} controls exceptional frequencies. The presentation differs in places. For instance the formal argument obtains a translation bound of the form \eqref{e:translate} by a one-sided perturbation, then estimates sections and ideal sums directly. Here we use a derivative on a fixed subspace and the induced covolume. The cell-probe model and the proof of Corollary~\ref{c:online} are given only in the paper.
+\subsection*{Two input bits}
+For $n=2$ the rows repeat after the first two. Given $V=(0,0)$
+the output has entropy zero. If $V$ has a single one, the first
+two outputs recover $X$ and the entropy is two bits.
+For $V=(1,1)$ both outputs equal the sum of the bits of $X$.
+Its probabilities are $1/4,1/2,1/4$, giving entropy $3/2$.
+Thus for every $s\ge2$, including $s_0(2)$,
+\[
+ H(Y_s\mid V)=\frac{0+2+2+3/2}{4}=\frac{11}{8},\qquad
+ \cc_s=\frac14\left(1+\frac14+\frac14+\frac38\right)=\frac{15}{32}.
+\]
+In \tx{TwoBits.lean} the proof counts the sizes of the fibres
+at all sixteen input pairs and uses periodicity. The program
+\tx{finite.py} independently enumerates all pairs for
+$2\le n\le8$, checks \eqref{e:out} and computes the collision
+probabilities by integer counting.
+
+\subsection*{The source question and the formal statements}
+The \href{https://github.com/yxchen-leo/circulant-entropy/tree/v1.1.0/lean}{Lean project}
+uses uniform counting on pairs of bit strings.
+The catalogue entry \cite{statement} begins with
+$\exists N\in\N$ but continues with $\forall n\ge2$,
+independently of $N$. It requires the unconditional bound for
+every $n\ge2$ with $s=s_0(n)$. The statement in \cite{MO}
+asks for the bound eventually, with $s<n$.
+In \tx{SourceComparison.lean}, \tx{catalogue\_iff\_all}
+removes the unused quantifier. The theorem
+\tx{original\_of\_catalogue} uses \tx{cutoff} in
+\tx{PartialRows.lean} to take $N=22027$, and
+\tx{real\_agrees} in \tx{RealProduct.lean} to pass to
+real matrix products. The injection of the integer output
+vectors into the real ones preserves entropy.
+When $s>0$, the first row determines the matrix and is
+recoverable from it. The formal calculation gives
+$H(M_s(X))=H(V)=n$.
+
+In \tx{EntropyTheorems.lean}, \tx{correlations} proves
+\eqref{e:main} at both thresholds and for all larger row
+counts. The theorem \tx{interchange} reverses both words with
+$j\mapsto n-1-j$, which differs from $j\mapsto-j$ by a common
+shift. The theorem \tx{fewer\_collisions} proves
+\eqref{e:target} after multiplication by $2^{3n+n/10}$,
+so the quantity counted is the number of ordered triples
+$(X,X',V)$ with equal outputs, times $2^{n/10}$.
+
+The analytic argument in Lean bounds the Fourier integral
+directly. In \tx{Gaussian.lean}, \tx{SmallMass.reverse} uses
+a one-sided perturbation to obtain an invariant subspace and a
+uniform lower bound greater than one for the mass of translates
+of the lattice section along that subspace. Section~\ref{s:reverse} instead computes
+a derivative and estimates the induced covolume. In
+\tx{Exceptional.lean}, \tx{exceptional} bounds the integral
+over the cube of a continuous function bounded above by one. If the function
+is at most $b\ge0$ where the Gaussian mass is at most $\ee^m$,
+its integral is at most $b+(\ee^{18}/\sqrt m)^m$.
+The theorem \tx{pair\_bound} in \tx{Fourier.lean} applies this estimate
+after projection.
+
+The theorem \tx{toeplitz} in \tx{EntropyTheorems.lean}
+proves both inequalities of Theorem~\ref{t:toe}.
+In \tx{Toeplitz.lean}, \tx{average} gives the bound $n/150$
+averaged over the first row, and \tx{fixed\_row} gives a choice
+attaining that bound. In \tx{SourceComparison.lean},
+\tx{cjs} supplies one pair of constants for all positive heights. For prescribed scales with $a+g+h\le N$ and $g'>a+g+h$ for each larger scale, \tx{simultaneous} in \tx{Online.lean}
+constructs a single $F$ with all the required blocks.
+The choice of scales, coding and counting arguments of
+Corollary~\ref{c:online} are proved on paper.
 
 \subsection*{Attribution and use of computational tools}
 The question and an early shared-input collision heuristic by \tx{domotorp} appear in \cite{MO}. The formal problem statement is due to \tx{trnorga} \cite{statement}.
-The argument builds on the contributions of \tx{para1lel} \cite{para,paranote} for the finite ranges, and the Fourier approach of \tx{wtho704} \cite{wtho} for a related problem. The Gaussian methods are from \cite{LRR,RSD}. The formal solution and its source history appear in \cite{formal}. The Toeplitz file is included in this paper's ancillary material.
-OpenAI Codex (GPT-6) was used extensively to develop the proofs, write and check the Lean code, perform computations, search the literature and draft this paper.
+The argument builds on the contributions of \tx{para1lel} \cite{para,paranote} for the finite ranges, and the Fourier approach of \tx{wtho704} \cite{wtho} for a related problem. The Gaussian methods are from \cite{LRR,RSD}. The formal solution of the catalogue problem and its source history appear in \cite{formal}. The Toeplitz file is included in this paper's ancillary material.
+OpenAI Codex (GPT-6) was used extensively to develop the proofs, write and check the Lean code, perform computations, search the literature and draft this paper. The revisions to the exposition, Lean
+statements, proofs and checks were prepared with OpenAI Codex
+(\tx{gpt-6.3-astra}).

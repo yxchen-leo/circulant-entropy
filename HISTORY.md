@@ -1,5 +1,11 @@
 # Version history
 
+## Repository release v1.1.0 · 20 December 2026
+
+[Source comparison](lean/CirculantEntropy/SourceComparison.lean) proves the implication from the catalogue problem to the eventual real-matrix statement with strictly fewer rows than columns. It includes the two input entropies, the reindexing in equation (1.1), both Toeplitz constants and the exact width at powers of two. The [online construction](lean/CirculantEntropy/Online.lean) realizes all separated blocks in one vector. [TwoBits](lean/CirculantEntropy/TwoBits.lean) checks both exact values for two bits.
+
+The paper now spells out the conditioning, exceptional frequencies and the decoding and counting arguments. The [independent comparison](lean/comparator.json) expands from 3 statements to 22. Axiom checks and replay cover 453 declarations. The [finite tests](computations/README.md) include constant comparisons and the vector indexing at two scales.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 Specify the cyclic indexing and the meaning of repeated output rows. Distinguish the conditional entropy bound from the existence of a fixed Toeplitz matrix. The manuscript and proof sources are unchanged from the 18 December layout update.

@@ -1,3 +1,4 @@
 module
 
-public import CirculantEntropy.EntropyTheorems
+public import CirculantEntropy.Online
+public import CirculantEntropy.TwoBits

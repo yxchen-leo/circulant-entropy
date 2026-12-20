@@ -4,36 +4,47 @@ Lean 4.35.0 is fixed by [lean-toolchain](lean-toolchain). [lakefile.toml](lakefi
 
 ## Entry points
 
-- [Challenge.lean](Challenge.lean) imports Mathlib only and states three questions. Each deliberate `sorry` marks one proof obligation.
-- [Solution.lean](Solution.lean) imports [CirculantEntropy.lean](CirculantEntropy.lean) and proves the same three statements using the development. It never imports the challenge.
-- [comparator.json](comparator.json) names the three statements. It leaves no definition open for replacement. [audit.json](audit.json) adds 20 theorems and lists all 17 modules in build order.
+* [Challenge](Challenge.lean) imports only Mathlib. Each of its 22 placeholders specifies an independent statement in the [configuration](comparator.json).
+* [Solution](Solution.lean) proves the 22 results in a separate environment. Import [CirculantEntropy](CirculantEntropy.lean) for just the underlying modules. Both interfaces use the same names and cannot be imported together.
+* [Audit](Audit.lean) reports axiom dependencies for every comparison and 431 additional declarations in the [inventory](audit.json).
 
-The question and answer intentionally have matching names in separate environments. Import `CirculantEntropy` to use the library or `Solution` to use the paper-facing declarations. Importing both question and answer in one environment would duplicate the declarations.
+## Source questions
+
+Read [Definitions](CirculantEntropy/Definitions.lean) for the original catalogue binder and [SourceComparison](CirculantEntropy/SourceComparison.lean) for the proof that the unused threshold can be removed. [PartialRows](CirculantEntropy/PartialRows.lean) proves the cutoff and [RealProduct](CirculantEntropy/RealProduct.lean) gives the embedding. The [theorem map](../docs/theorem-map.md) distinguishes Theorems 1.1 and 1.2 from the catalogue result and explains the scope of the [common vector](CirculantEntropy/Online.lean) and [two-bit calculation](CirculantEntropy/TwoBits.lean).
 
 ## Check locally
 
-Run `lake exe cache get` and `lake build` here. The question module produces three expected placeholder warnings. From the repository root run `python scripts/check_lean.py` to reconstruct the modules in fresh storage, compare the theorem statements and replay the exported dependencies. See the [reproduction guide](../docs/reproducibility.md) for the trust assumptions and the optional Linux command.
+In this directory run the following commands.
 
-## Module order
+```sh
+lake exe cache get
+lake build
+```
+
+The question has 22 deliberate placeholder warnings. For fresh builds, portable comparison and replay, run `python scripts/check_lean.py` from the repository root. See the [reproduction guide](../docs/reproducibility.md) for the assumptions on cached dependencies and the additional Linux check.
+
+## Modules in build order
 
 | Module | Direct imports |
 | --- | --- |
+| [Challenge](Challenge.lean) | `Mathlib` |
 | [CirculantEntropy.Definitions](CirculantEntropy/Definitions.lean) | `Mathlib` |
+| [CirculantEntropy.Binary](CirculantEntropy/Binary.lean) | `CirculantEntropy.Definitions` |
 | [CirculantEntropy.Gaussian](CirculantEntropy/Gaussian.lean) | `CirculantEntropy.Definitions` |
 | [CirculantEntropy.Packing](CirculantEntropy/Packing.lean) | `CirculantEntropy.Gaussian` |
-| [CirculantEntropy.SignedShift](CirculantEntropy/SignedShift.lean) | `CirculantEntropy.Packing` |
 | [CirculantEntropy.Ideals](CirculantEntropy/Ideals.lean) | `CirculantEntropy.Packing` |
+| [CirculantEntropy.SignedShift](CirculantEntropy/SignedShift.lean) | `CirculantEntropy.Packing` |
 | [CirculantEntropy.Exceptional](CirculantEntropy/Exceptional.lean) | `CirculantEntropy.SignedShift`, `CirculantEntropy.Ideals` |
 | [CirculantEntropy.Fourier](CirculantEntropy/Fourier.lean) | `CirculantEntropy.Exceptional` |
-| [CirculantEntropy.Binary](CirculantEntropy/Binary.lean) | `CirculantEntropy.Definitions` |
 | [CirculantEntropy.Entropy](CirculantEntropy/Entropy.lean) | `CirculantEntropy.Fourier`, `CirculantEntropy.Binary` |
 | [CirculantEntropy.ConditionalEntropy](CirculantEntropy/ConditionalEntropy.lean) | `CirculantEntropy.Entropy` |
 | [CirculantEntropy.PartialRows](CirculantEntropy/PartialRows.lean) | `CirculantEntropy.ConditionalEntropy` |
-| [CirculantEntropy.RealProduct](CirculantEntropy/RealProduct.lean) | `CirculantEntropy.PartialRows` |
 | [CirculantEntropy.Toeplitz](CirculantEntropy/Toeplitz.lean) | `CirculantEntropy.ConditionalEntropy` |
+| [CirculantEntropy.RealProduct](CirculantEntropy/RealProduct.lean) | `CirculantEntropy.PartialRows` |
 | [CirculantEntropy.EntropyTheorems](CirculantEntropy/EntropyTheorems.lean) | `CirculantEntropy.RealProduct`, `CirculantEntropy.Toeplitz` |
-| [CirculantEntropy](CirculantEntropy.lean) | `CirculantEntropy.EntropyTheorems` |
+| [CirculantEntropy.SourceComparison](CirculantEntropy/SourceComparison.lean) | `CirculantEntropy.EntropyTheorems` |
+| [CirculantEntropy.Online](CirculantEntropy/Online.lean) | `CirculantEntropy.SourceComparison` |
+| [CirculantEntropy.TwoBits](CirculantEntropy/TwoBits.lean) | `CirculantEntropy.SourceComparison` |
+| [CirculantEntropy](CirculantEntropy.lean) | `CirculantEntropy.Online`, `CirculantEntropy.TwoBits` |
 | [Solution](Solution.lean) | `CirculantEntropy` |
-| [Challenge](Challenge.lean) | `Mathlib` |
-
-[Theorem map](../docs/theorem-map.md) · [Attribution](../docs/contributions.md) · [License scope](../NOTICE)
+| [Audit](Audit.lean) | `Solution` |

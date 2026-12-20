@@ -47,18 +47,20 @@ theorem cutoff (n : ℕ) (hn : 2 ≤ n) : rows n < n ↔ 22027 ≤ n := by
   · intro h
     exact exp_ten.2.trans_le (by exact_mod_cast h)
 
+lemma rows_pos {n : ℕ} (hn : 2 ≤ n) : 0 < rows n := by
+  have hp : 0 < (n:ℝ) := Nat.cast_pos.mpr (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hn)
+  have hl := Real.log_pos ((Nat.one_lt_cast (α := ℝ)).mpr hn)
+  rw [rows, Nat.floor_pos, le_div_iff₀ hl, one_mul]
+  linarith only [Real.log_le_sub_one_of_pos hp, hp]
+
 /-- This explicit bound covers every n ≥ 2 meeting the original m < n. -/
 theorem source (n : ℕ) (hn : 22027 ≤ n) :
     0 < rows n ∧ rows n < n ∧
     (n:ℝ)/10 ≤ given (bitsOut n (rows n) (by omega)) ∧
     (n:ℝ)/10 ≤ entropy (bitsOut n (rows n) (by omega)) := by
   have h₂ : 2 ≤ n := by omega
-  have hp : 0 < (n:ℝ) := by exact_mod_cast (by omega : 0 < n)
-  have hl := log_pos (show (1:ℝ) < n by exact_mod_cast (by omega : 1 < n))
   have he := all_n n h₂
-  refine ⟨?_, (cutoff n h₂).mpr hn, he.1, he.1.trans he.2⟩
-  rw [rows,Nat.floor_pos,le_div_iff₀ hl,one_mul]
-  linarith [log_le_sub_one_of_pos hp]
+  exact ⟨rows_pos h₂, (cutoff n h₂).mpr hn, he.1, he.1.trans he.2⟩
 
 end Circulant.Conditional
 end

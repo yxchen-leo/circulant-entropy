@@ -1,11 +1,19 @@
 \section{Toeplitz matrices and online convolution}\label{s:application}
+In Theorem~\ref{t:main} we may condition on the first row $X$.
+We use this to choose a fixed matrix for Theorem~\ref{t:toe},
+then choose one such matrix at each of several heights for
+online convolution.
+
 \begin{proof}[Proof of Theorem~\ref{t:toe}]
 For $h\ge2$ we have $h\le n=\fl{h\lgx h}\le h\log h/\log 2$, so
 \[
  s_0(n)\le\frac{10n}{\log n}\le \frac{10h}{\log 2}\le15h.
 \]
 Fix $X=x$. In the output with $15h$ rows, each consecutive block of $h$ rows has the law of $M_h(x)V$, since shifting the block is equivalent to cyclically permuting $V$.
-Projection and subadditivity, followed by averaging, give
+Indeed the block starting at row $a$ has coordinates
+$\sum_j x_j V_{j+a+i}$ for $0\le i<h$. By Theorem~\ref{t:main},
+projection onto the first $s_0(n)$ rows and subadditivity over
+the fifteen blocks, we have
 \[
  n/10\le H(Y_{s_0(n)}\mid X)
        \le H(Y_{15h}\mid X)
@@ -14,12 +22,20 @@ Projection and subadditivity, followed by averaging, give
 At least one $x$ attains the average or more, and the matrix has constant diagonals by construction. Finally $\fl{h\lgx h}\ge h\lgx h/2$.
 \end{proof}
 
-This gives the constants $\alpha=1$, $\gamma=1/300$ in \cite[Conjecture~1]{CJS}. At $h=1$ the width and the required entropy are zero. At powers of two no rounding of the width is needed. We use just those heights in the application below.
+For $h=1$ the width and required entropy are zero. Thus
+$\alpha=1$ and $\gamma=1/300$ suffice in
+\cite[Conjecture~1, p.~16]{CJS}. At the heights $h=2^e$ used
+below the width $he$ is already an integer.
 
 \subsection{The model}
-Consider a fixed binary vector $F$ of length $N$ and an initially zero binary window of the same length. At each update the window loses its oldest bit and appends the new bit. The algorithm must report its exact integer inner product with $F$ before the next bit arrives. We index the window from oldest to newest.
+We use the matrices at these heights to specify a fixed binary vector $F$ of length $N$. The algorithm maintains an initially zero binary window of length $N$. At each update the window loses its oldest bit and appends the new bit. The algorithm must report its exact integer inner product with $F$ before the next bit arrives. We index the window from oldest to newest.
 
-In the cell-probe model used here a probe reads or writes a memory cell. Both contents and addresses fit in $w$ bits. Computation is free, the algorithm may be specialized to $F$, and all persistent state between updates is in the cells. The current time is available. A randomized algorithm must be correct with probability one on each input, and its cost is measured in expectation.
+In the cell-probe model used here a probe reads or writes a memory cell. Both contents and addresses fit in $w$ bits. Computation is free, the algorithm may be specialized to $F$, and all persistent state between updates is in the cells. The current time is available. We allow random bits independent of the input and require
+correctness with probability one on each input. We count the
+expected number of probes, taking the expectation over those bits.
+Theorem~1 of \cite[p.~4]{CJS} gives a conditional lower bound assuming
+their matrix conjecture. We obtain the following consequence for
+this model.
 
 \begin{corollary}\label{c:online}
 For all sufficiently large $N$ and $w=\Omega(\lgx N)$, one can choose $F$ so that every such algorithm has an input of $N$ updates on which the expected amortized number of probes per update is
@@ -28,55 +44,82 @@ For all sufficiently large $N$ and $w=\Omega(\lgx N)$, one can choose $F$ so tha
 \]
 \end{corollary}
 
-This is the lower bound of \cite[Theorem~1]{CJS} in the stated model. We give a version of their information transfer argument with a one-bit termination cost in the encoding and a weighted count over all starting times.
+We adapt the information transfer argument of \cite{CJS}.
+We include a termination bit in each message and average with
+weights over scales and starts in the first half of the stream.
 
 \begin{proof}
-Take $N$ independent uniform update bits and first consider a deterministic algorithm. Write $L=\lgx N$, $k=\cl{2\lgx L}+2$. Take the scales
+We first consider a deterministic algorithm on $N$ independent
+uniform update bits. We construct $F$, encode a set of outputs
+at each scale, and then bound the total cost of the encodings.
+
+\noindent\textbf{Step 1. Construction of $F$.}
+Let $L=\lgx N$, $k=\cl{2\lgx L}+2$. We use the scales
 \[
  e=\cl{L/4}+jk\le\fl{3L/4},\quad j=0,1,\ldots,\qquad
  h=2^e,\quad a=he,\quad g=\cl{h/L}.
 \]
 There are $b=\Theta(L/\lgx L)$ scales.
-For each scale and each $0\le t<\fl{N/2}$, take three consecutive intervals of updates of lengths $a,g,h$, starting at time $t$. The middle interval is called the gap. All three fit, since $a+g+h<N/2$ for $N$ sufficiently large. At any larger scale $h'$ the gap length $g'$ satisfies
-\[
+For each scale and each $0\le t<\fl{N/2}$, take three consecutive intervals of updates of lengths $a,g,h$, starting at time $t$. The middle interval is called the gap. All three fit, since $a+g+h<N/2$ for $N$ sufficiently large. At any larger scale $h'$ we have $h'/h\ge2^k\ge4L^2$,
+so the gap length $g'$ satisfies
+\begin{equation}\label{e:scale}
  g'\ge h'/L\ge4Lh>a+g+h.
-\]
+\end{equation}
 
-\smallskip
-\noindent\emph{A common vector.}
-For each scale choose an $h$ by $a$ matrix $M$ from Theorem~\ref{t:toe}. Impose on $F$ the conditions
+For each scale choose an $h$ by $a$ matrix $M$ from Theorem~\ref{t:toe}. We require
 \[
  F_{N-1-a-g-i+j}=M_{ij},\qquad 0\le i<h,\quad 0\le j<a .
 \]
-These are consistent by the Toeplitz property, and the index ranges
-$[N-a-g-h,N-2-g]$ are disjoint across scales by the gap inequality. Set all other bits to zero. This fixes $F$ independently of $t$ and of the algorithm.
+Equal indices within a scale have equal $j-i$, so the Toeplitz
+property gives consistent values. At a larger scale $h'$ the
+largest index is $N-2-g'<N-a-g-h$ by \eqref{e:scale}.
+We set the remaining bits of $F$ to zero. This fixes $F$ independently of $t$ and of the algorithm.
 
-Condition on all updates outside the first interval. At time $t+a+g+i$ the bit from time $t+j$ occupies exactly the window position $N-1-a-g-i+j$. Hence the $h$ outputs in the third interval are a fixed translate of the image under $M$ of a uniform $a$-bit string. Their conditional entropy is at least $he/300\ge hL/1200$.
+\noindent\textbf{Step 2. Encoding the third interval.}
+For fixed $h,t$ we condition on all updates outside the first interval. At time $t+a+g+i$ the bit from time $t+j$ occupies exactly the window position $N-1-a-g-i+j$. Hence the $h$ outputs in the third interval are a fixed translate of the image under $M$ of a uniform $a$-bit string. Their conditional entropy is at least $he/300\ge hL/1200$.
 
-\smallskip
-\noindent\emph{Coding the transfer.}
-Let $G_{h,t}$ count distinct cells probed both in the first interval and in the gap. Let $I_{h,t}$ count distinct cells probed in both the first and third intervals and never in the gap.
-For these disjoint sets record their union in address order. Each record has a leading one, a $w$-bit address and the $w$-bit contents at the end of the first interval. End the list with a single zero. This is a prefix code of length
+Let $G_{h,t}$ be the set of cells probed both in the first
+interval and in the gap. Let $I_{h,t}$ be the set of cells
+probed in both the first and the third intervals but never in
+the gap. We list the cells in the disjoint union in address
+order. Each record begins with a one followed by the $w$-bit
+address and the $w$-bit contents at the end of the first
+interval. A single zero terminates the list. Since records
+have fixed length, this is a prefix code of length
 \[
- 1+(2w+1)(G_{h,t}+I_{h,t}).
+ 1+(2w+1)(|G_{h,t}|+|I_{h,t}|).
 \]
-Given the outside updates, simulate the algorithm up to time $t$, skip the first interval, restore the listed cells, and then simulate the gap and the third interval. A cell changed in the skipped interval but omitted from the list is never probed in the latter two intervals. Induction on the probes therefore gives the exact outputs, including in the presence of adaptive probes and intervening writes.
-The expected length is at least the entropy of the decoded output. Averaging over the fixed outside bits gives, for large $N$,
+Given the outside updates, the decoder simulates the algorithm
+until just before update $t$. It skips the first interval,
+restores the listed cells and resumes at update $t+a$.
+A cell changed during the skipped interval and probed in either
+of the next two intervals belongs to the list. Every cell probed after the skip therefore has the correct
+initial value for this simulation. At each successive probe,
+the decoder has seen the same previous reads as the algorithm,
+so it computes the same address and performs the same read or
+write.
+This recovers the outputs of the third interval even for an
+adaptive algorithm.
+For each choice of the outside bits the prefix code has expected
+length at least the entropy of its message. This in turn is at least
+the entropy of the decoded output. Averaging over the fixed outside bits gives, for large $N$,
 \[
- \E(G_{h,t}+I_{h,t})\ge\frac{hL/1200-1}{2w+1}
+ \E(|G_{h,t}|+|I_{h,t}|)\ge\frac{hL/1200-1}{2w+1}
  \ge\frac{hL}{7200w}.
 \]
 
-\smallskip
-\noindent\emph{Counting probes.}
-Let $P$ denote the total number of probes. Assign weight $1/h$ to each pair $(h,t)$. Charge each cell counted in $G_{h,t}$ to its first probe in the gap. At each scale a probe lies in at most $g$ gaps and $g/h\le2/L$. This gives total weight at most $2bP/L$.
+\noindent\textbf{Step 3. Counting probes.}
+Let $P$ be the total number of probes. For every pair $(h,t)$
+we assign weight $1/h$ to each listed cell. For $G_{h,t}$
+we count this weight at the first probe of the cell in the gap. At each scale a probe lies in at most $g$ gaps and $g/h\le2/L$. This gives total weight at most $2bP/L$.
 
-Charge each cell counted in $I_{h,t}$ to its first probe in the third interval. Its preceding probe of the same cell lies in the first interval. The difference in update times thus belongs to $[g+1,a+g+h-1]$. These ranges are disjoint across scales, so any probe can receive this charge at just one scale. At that scale at most $h$ starting times have the probe in the third interval. Thus the total weight of these charges is at most $P$.
-Taking expectations gives
+For $I_{h,t}$ we count the weight at the first probe of the cell in the third interval. Its preceding probe of the same cell lies in the first interval. The difference in update times thus belongs to $[g+1,a+g+h-1]$. By \eqref{e:scale} these ranges are disjoint across scales, so any probe can receive this charge at just one scale. At that scale at most $h$ starting times have the probe in the third interval. Thus the total weight of these charges is at most $P$.
+Summing over $0\le t<\fl{N/2}$ and all $b$ scales, then taking expectations, gives
 \[
  (1+2b/L)\E P\ge \fl{N/2}\,bL/(7200w).
 \]
 Division by $N$ proves the desired bound on the uniform input distribution.
 
-For a zero-error randomized algorithm fix independent random tapes indexed by update. With probability one it is correct on the entire finite input set. The same argument applies with the tapes fixed, since no random state persists outside the cells. Averaging over the tapes and then selecting an input at least as costly in expectation as the average finishes the proof.
+For a zero-error randomized algorithm we first fix the independent
+random tapes for the individual updates. With probability one it is correct on the entire finite input set. The same argument applies with the tapes fixed, since no random state persists outside the cells. Averaging over the tapes and then selecting an input at least as costly in expectation as the average finishes the proof.
 \end{proof}

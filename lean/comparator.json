@@ -4,7 +4,26 @@
   "theorem_names": [
     "CirculantClaim.conditional_bound",
     "CirculantClaim.matrix_exists",
-    "CirculantClaim.matrix_average"
+    "CirculantClaim.matrix_average",
+    "CirculantClaim.correlation",
+    "CirculantClaim.entropy_bits",
+    "CirculantClaim.entropy_matrix",
+    "CirculantClaim.real_agrees",
+    "CirculantClaim.cutoff",
+    "CirculantClaim.catalogue_iff_all",
+    "CirculantClaim.catalogue_solution",
+    "CirculantClaim.original_of_catalogue",
+    "CirculantClaim.original",
+    "CirculantClaim.real_bound",
+    "CirculantClaim.parity_range",
+    "CirculantClaim.middle_range",
+    "CirculantClaim.collisions",
+    "CirculantClaim.all_heights",
+    "CirculantClaim.cjs",
+    "CirculantClaim.width_pow",
+    "CirculantClaim.power_matrix",
+    "CirculantClaim.simultaneous",
+    "CirculantClaim.two_bits"
   ],
   "definition_names": [],
   "permitted_axioms": [

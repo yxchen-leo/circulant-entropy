@@ -1,3 +1,5 @@
+PASS exact scalar checks for Sections 2, 5 and 6
+N=64 heights=2,4 starts=32 window tests= 8320
 n=2 exact conditional entropy 11/8 bits
 n= 2 pairs= 16 shared-input collision= 15/32
 h= 2 width= 2 shared-row collision= 15/32
@@ -10,4 +12,4 @@ n= 7 pairs= 16384 shared-input collision= 4493/262144
 n= 8 pairs= 65536 shared-input collision= 85803/8388608
 h= 4 width= 8 shared-row collision= 169971/8388608
 PASS small-size distribution tests
-PASS exact computations
+PASS exact checks and numerical examples
