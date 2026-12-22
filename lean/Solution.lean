@@ -205,5 +205,159 @@ theorem two_bits :
     pairs (correlations 2 (rows 2) (Nat.zero_lt_succ 1)) / 64 = 15/32 :=
   Circulant.Conditional.Example.at_rows
 
+open MeasureTheory
+open scoped ENNReal
+
+namespace CellProbe
+
+abbrev Word (w : ℕ) := Fin (2^w)
+abbrev RAM (w : ℕ) := Word w → Word w
+
+/-- Reads branch on the returned word. Both reads and writes cost one. -/
+inductive Tree (w : ℕ)
+  | answer (z : ℤ)
+  | read (c : Word w) (next : Word w → Tree w)
+  | write (c v : Word w) (next : Tree w)
+
+variable {N w : ℕ}
+
+/-- Return the answer, final contents and number of probes. -/
+def run : Tree w → RAM w → ℤ × RAM w × ℕ
+  | .answer z, m => (z,m,0)
+  | .read c k, m =>
+      let (z,m',p) := run (k (m c)) m
+      (z,m',p+1)
+  | .write c v k, m =>
+      let (z,m',p) := run k (Function.update m c v)
+      (z,m',p+1)
+
+abbrev Protocol (w : ℕ) := RAM w × (ℕ → Bool → Tree w)
+def atTime (x : Bits N) (j : ℕ) := if h : j < N then x ⟨j,h⟩ else false
+
+def memory (P : Protocol w) (x : Bits N) : ℕ → RAM w
+  | 0 => P.1
+  | t+1 => (run (P.2 t (atTime x t)) (memory P x t)).2.1
+
+def update (P : Protocol w) (x : Bits N) (t : ℕ) :=
+  run (P.2 t (atTime x t)) (memory P x t)
+
+def correct (F : Bits N) (P : Protocol w) (x : Bits N) :=
+  ∀ t < N, (update P x t).1 =
+    ∑ j ∈ range (t+1), bit (atTime F (N-1-t+j)) * bit (atTime x j)
+
+def cost (P : Protocol w) (x : Bits N) :=
+  ∑ t ∈ range N, (update P x t).2.2
+
+def lg (x : ℝ) := Real.log x / Real.log 2
+end CellProbe
+
+
+namespace CellProbe
+
+open BinaryToeplitz.Online
+variable {N w : ℕ}
+
+def translate : Tree w → Plan w
+  | .answer z => .finish z
+  | .read c k => .read c (fun v => translate (k v))
+  | .write c v k => .write c v (translate k)
+
+def algorithm (P : Protocol w) : Algorithm w :=
+  ⟨P.1, fun t b => translate (P.2 t b)⟩
+
+theorem run_eq (q : Tree w) (m : RAM w) :
+    run q m = (((translate q).play m).reply,
+      ((translate q).play m).after,(translate q).cost m) := by
+  induction q generalizing m with
+  | answer z => rfl
+  | read c k ih =>
+    rw [run,ih (m c) m]
+    rfl
+  | write c v k ih =>
+    rw [run,ih (Function.update m c v)]
+    rfl
+
+theorem memory_eq (P : Protocol w) (x : Bits N) (t : ℕ) :
+    memory P x t = memoryAt (algorithm P).machine x t := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rw [memory,ih,run_eq]
+    rfl
+
+theorem probes_eq (P : Protocol w) (x : Bits N) :
+    probes (algorithm P) x = cost P x := by
+  unfold cost probes
+  apply Finset.sum_congr rfl
+  intro t _
+  rw [update, memory_eq, run_eq]
+  rfl
+
+theorem correct_to {P : Protocol w} {F x : Bits N} (hc : correct F P x) :
+    CorrectOn F (algorithm P).machine x := by
+  intro t ht
+  have h := hc t ht
+  rw [update,memory_eq,run_eq] at h
+  exact h
+
+end CellProbe
+
+open CellProbe
+universe u
+
+/-- Online convolution. The choice of the fixed vector precedes the
+word size and the random protocol. One input witnesses the bound. -/
+theorem online {N : ℕ} (hN : 2^64 ≤ N) :
+    ∃ F : Bits N, ∀ w : ℕ, 1 ≤ w →
+      ∀ (Ω : Type u) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+        (P : Ω → Protocol w),
+        (∀ x : Bits N, AEMeasurable (fun ω => (cost (P ω) x : ℝ≥0∞)) μ) →
+        (∀ x, ∀ᵐ ω ∂μ, correct F (P ω) x) →
+        ∃ x : Bits N, ENNReal.ofReal ((N:ℝ) * ((lg N)^2 / (2073600*w*lg (lg N)))) ≤
+          ∫⁻ ω, (cost (P ω) x : ℝ≥0∞) ∂μ := by
+  obtain ⟨F,hF⟩ := BinaryToeplitz.Online.online_convolution.{u} hN
+  refine ⟨F,?_⟩
+  intro w hw Ω mΩ μ inst P hm hp
+  have hm' : ∀ x : Bits N,
+      AEMeasurable (fun ω => (BinaryToeplitz.Online.probes (algorithm (P ω)) x : ℝ≥0∞)) μ := by
+    simpa only [probes_eq] using hm
+  have hh := hF w hw Ω μ (fun ω => algorithm (P ω)) hm' (fun x =>
+    (hp x).mono (fun _ h => correct_to h))
+  simp only [probes_eq] at hh
+  exact hh
+
+/-- The entropy cap for s rows and the necessary row count for n/10 bits. -/
+theorem row_count (n s : ℕ) (hn : 0 < n) :
+    (∀ (p : Bits n × Bits n) (i : Fin s),
+      0 ≤ correlations n s hn p i ∧ correlations n s hn p i ≤ n) ∧
+    (univ.image (correlations n s hn)).card ≤ (n+1)^s ∧
+    entropy (correlations n s hn) ≤ (s : ℝ) * (Real.log (n+1) / Real.log 2) ∧
+    ((n : ℝ) / 10 ≤ entropy (correlations n s hn) →
+      (n : ℝ) / (10 * (Real.log (n+1) / Real.log 2)) ≤ s) := by
+  exact ⟨Circulant.RowCount.coordinate hn, Circulant.RowCount.range_size hn,
+    Circulant.RowCount.necessary hn⟩
+
+/-- First rows on which the selected binary row kills every column of a block. -/
+def blockEvent {n s : ℕ} (hn : 0 < n) (L d : ℕ) (a : Fin s → ZMod 2) : Finset (Bits n) :=
+  univ.filter fun r => ∀ j : Fin n, L ≤ j.val → j.val < L + d →
+    (∑ i, a i * (bit (r (shift n hn i.val j)) : ZMod 2)) = 0
+
+/-- First rows for which at least one of the 22 blocks fails to have full row rank. -/
+def deficientRows {n : ℕ} (s : ℕ) (hn : 0 < n) : Finset (Bits n) :=
+  univ.biUnion fun b : Fin 22 =>
+    ((univ : Finset (Fin s → ZMod 2)).erase 0).biUnion
+      (blockEvent hn (s + b.val * (s + 15)) (s + 15))
+
+/-- Exact count for one nonzero row and the strict 22-block probability estimates. -/
+theorem block_count (n s : ℕ) (hn : 0 < n) (hs : 0 < s) :
+    (∀ L d : ℕ, s ≤ L → L+d ≤ n → ∀ a : Fin s → ZMod 2, a ≠ 0 →
+      (blockEvent hn L d a).card = 2^(n-d)) ∧
+    (s + 22*(s+15) ≤ n →
+      (deficientRows s hn).card ≤ 22 * ((2^s - 1) * 2^(n-(s+15))) ∧
+      2^15 * (deficientRows s hn).card < 22 * 2^n ∧
+      1000 * (deficientRows s hn).card < 2^n) := by
+  exact ⟨fun _ _ hL hfit a ha => Circulant.BlockCount.exact_count hn hs hL hfit a ha,
+    fun h => Circulant.BlockCount.bad_bound hn hs h⟩
+
 end CirculantClaim
 end

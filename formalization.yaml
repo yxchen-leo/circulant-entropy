@@ -2,10 +2,13 @@
 version: v0.4
 project:
   name: Entropy of partial circulant products and binary Toeplitz matrices
-  description: The conditional entropy of a partial cyclic correlation of two independent uniform binary
-    strings is at least n/10 bits with floor(10n / ln n) rows, for either conditioning choice. A binary
-    Toeplitz matrix of height h and width floor(h log₂ h) attains at least h log₂ h / 300 bits on a uniform
-    binary input.
+  description: The first floor(10n/ln n) cyclic correlations of two independent uniform binary strings
+    of length n at least two have at least n/10 bits of entropy conditional on either string, averaged
+    over the given string. We also bound the necessary row count, count exceptional rectangular blocks
+    and construct binary Toeplitz matrices with high output entropy. For each N at least 2^64, a single
+    binary convolution vector forces a lower bound on the expected number of probes on some input for
+    every positive word size and every zero-error online protocol with input-independent randomness and
+    measurable costs up to null sets.
   authors:
   - yxchen-leo
   license: Apache-2.0
@@ -16,12 +19,12 @@ sources:
   authors:
   - Chen Yanxi
   type: article
-  id: https://github.com/yxchen-leo/circulant-entropy/blob/0f006f11276544efce2be28333bef13f280ebcc5/output/pdf/CirculantEntropy.pdf
+  id: https://github.com/yxchen-leo/circulant-entropy/blob/d35d04ed6a4b8a8f9effd9274917a2fda978c8ef/output/pdf/CirculantEntropy.pdf
   relationship: formalizes
   note: Author manuscript at a fixed revision. All rights reserved. The software snapshot contains only
     the formalization and supporting documentation.
-  location: Theorems 1.1 and 1.2, equation (1.4), the embedding of blocks in Corollary 7.1 and the two-bit
-    example in Section 8.
+  location: Theorems 1.1 and 1.2, row counts in Section 1, the 22-block estimate in Section 2, equation
+    (1.4), Corollary 7.1 including its online model and the two-bit example in Section 8.
 - title: A conjecture about the entropy of matrix vector products
   authors:
   - user45564
@@ -65,9 +68,9 @@ related_formalizations:
   relationship: builds-on
   note: Standalone predecessor ported to Lean 4.35.0 and organized into modules. The independent interface
     also covers the quantified source questions and the construction for online convolution.
-- id: https://github.com/yxchen-leo/circulant-entropy/tree/0f006f11276544efce2be28333bef13f280ebcc5
+- id: https://github.com/yxchen-leo/circulant-entropy/tree/d35d04ed6a4b8a8f9effd9274917a2fda978c8ef
   relationship: builds-on
-  note: This is the substantive Lean development of release v1.1.0. All proof modules, targets, configuration
+  note: This is the substantive Lean development of release v1.2.0. All proof modules, targets, configuration
     and the dependency lock are unchanged.
 classification:
   arxiv:
@@ -87,14 +90,17 @@ automation:
     - gpt-6.3-astra
     tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
   notes: OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature
-    searches and manuscript drafting. Earlier contributions are documented in the sources and https://github.com/yxchen-leo/circulant-entropy/blob/0f006f11276544efce2be28333bef13f280ebcc5/docs/contributions.md.
-    OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification.
+    searches and manuscript drafting. Earlier contributions are documented in the sources and https://github.com/yxchen-leo/circulant-entropy/blob/d35d04ed6a4b8a8f9effd9274917a2fda978c8ef/docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 20 and 22 December revisions, formal proofs and verification.
     Earlier credits refer to the corresponding editions.
 status:
-  scope: Lean proves both conditional entropy bounds of Theorem 1.1, the real-matrix conclusion of MathOverflow
-    176987, Theorem 1.2 including its average assertion, and Conjecture 1 of Clifford, Jalsenius and Sach
-    with floor rounding. It also gives a common vector for given separated scales in Section 7 and the
-    exact two-bit calculation in Section 8. The independent statement file is outside the proof closure.
+  scope: Lean proves both conditional entropy bounds in Theorem 1.1, the real-matrix conclusion of MathOverflow
+    176987, Theorem 1.2 including the average bound, and Conjecture 1 of Clifford, Jalsenius and Sach
+    with floor rounding. The independent comparisons also include the necessary number of rows, exact
+    finite counts for the rectangular blocks, the two-bit example and the expected cost in Corollary 7.1.
+    For each N ≥ 2^64 a single binary vector works for every positive word size w and every zero-error
+    randomized adaptive protocol in the stated model. Some input has expected cost at least N (log₂ N)²
+    / (2073600 w log₂ log₂ N). The independent statement file is outside the proof closure.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -107,160 +113,183 @@ status:
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.matrix_exists
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.matrix_average
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.correlation
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.entropy_bits
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.entropy_matrix
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.real_agrees
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.cutoff
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.catalogue_iff_all
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.catalogue_solution
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.original_of_catalogue
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.original
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.real_bound
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.parity_range
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.middle_range
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.collisions
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.all_heights
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.cjs
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.width_pow
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.power_matrix
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.simultaneous
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
   - declaration: CirculantClaim.two_bits
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
     - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.online
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.row_count
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.block_count
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 fidelity:
-  divergences: The catalogue quantifies over all n at least two. Its existential N is unused. The original
-    question is eventual, with a nonempty proper prefix. Lean proves the implication and the exact cutoff
-    22027. The formal analytic estimates use an integral majorant and a one-sided perturbation. The separate
-    covolume and volume arguments, the cost model and the counting proof of Corollary 7.1 are on paper.
+  divergences: The Left to Solve statement quantifies over all n at least two and does not use its existential
+    N. The original question is eventual and requires a nonempty proper prefix. Lean proves the implication
+    and the exact cutoff 22027. The formal analytic estimates use an integral majorant and a one-sided
+    perturbation. The formal probe model requires a random tape law independent of the input, almost-sure
+    correctness on each input and a measurable cost up to null sets. The paper gives additional geometric
+    arguments and finite examples listed below.
 review:
   status: agent-reviewed
   notes: Agent review of sources and local verification. Human peer review and originality have not been
@@ -361,6 +390,22 @@ alignment:
     lean: CirculantClaim.two_bits
     module: lean/Solution.lean
     status: proved
+  - lean: CirculantClaim.online
+    module: lean/Solution.lean
+    status: proved
+    source: Corollary 7.1. For N ≥ 2^64 there is one binary F for all w ≥ 1 and all exact algorithms in
+      the stated model. Some input has expected total probe count at least N(log₂ N)²/(2073600 w log₂
+      log₂ N).
+  - lean: CirculantClaim.row_count
+    module: lean/Solution.lean
+    status: proved
+    source: Section 1. Range and entropy upper bounds for every positive string length and every row count,
+      and the necessary row count for n/10 bits.
+  - lean: CirculantClaim.block_count
+    module: lean/Solution.lean
+    status: proved
+    source: Section 2. Exact annihilation count for every nonzero row and strict bounds for failure of
+      full row rank in the 22 blocks.
   - source: Section 2, kernel of the binary projection. circShiftIdx_eq_sub
     lean: OMA.S_mo_176987.circShiftIdx_eq_sub
     module: lean/CirculantEntropy/Binary.lean
@@ -2090,24 +2135,242 @@ alignment:
     lean: Circulant.Conditional.Example.at_rows
     module: lean/CirculantEntropy/TwoBits.lean
     status: proved
-  - source: Section 1, order of the row count and literature comparison
+  - lean: BinaryToeplitz.Online.message_mass
+    module: lean/CirculantEntropy/ProbeMessage.lean
+    status: proved
+    source: Corollary 7.1. The sum of 2 raised to the negative record length over all transfer messages
+      is at most one.
+  - lean: BinaryToeplitz.Online.message_bound
+    module: lean/CirculantEntropy/ProbeMessage.lean
+    status: proved
+    source: Corollary 7.1. If the message determines an observation of a finite uniform input, its expected
+      length bounds the entropy of the observation.
+  - lean: BinaryToeplitz.Online.sent_iff
+    module: lean/CirculantEntropy/ProbeModel.lean
+    status: proved
+    source: Corollary 7.1. An address is listed exactly when it occurs on both sides of the cut in the
+      chosen intervals.
+  - lean: BinaryToeplitz.Online.decode
+    module: lean/CirculantEntropy/ProbeModel.lean
+    status: proved
+    source: Corollary 7.1. Two runs with the same outside inputs and transfer message give the same replies
+      throughout the gap and the output block.
+  - lean: BinaryToeplitz.Online.sum_replace
+    module: lean/CirculantEntropy/ProbeInput.lean
+    status: proved
+    source: Corollary 7.1. Averaging over every replacement of a fixed input block preserves the uniform
+      input average.
+  - lean: BinaryToeplitz.Online.output_difference
+    module: lean/CirculantEntropy/ProbeInput.lean
+    status: proved
+    source: Corollary 7.1. Changing only the first block changes the final answers by the corresponding
+      difference of matrix products.
+  - lean: BinaryToeplitz.Online.block_entropy
+    module: lean/CirculantEntropy/ProbeInput.lean
+    status: proved
+    source: Corollary 7.1. The mean length of the transfer message is at least the entropy of the image
+      of the uniform input block.
+  - lean: BinaryToeplitz.Online.transfer_lower
+    module: lean/CirculantEntropy/ProbeLower.lean
+    status: proved
+    source: Corollary 7.1. For one admissible block the mean number of transmitted addresses is at least
+      hL/(7200w) when the entropy is at least hL/1200 and hL is at least 2400.
+  - lean: BinaryToeplitz.Online.toll_nonneg
+    module: lean/CirculantEntropy/ProbeCount.lean
+    status: proved
+    source: Corollary 7.1. Every weight assigned to a cell at an update is nonnegative.
+  - lean: BinaryToeplitz.Online.amount_upper
+    module: lean/CirculantEntropy/ProbeCount.lean
+    status: proved
+    source: Corollary 7.1. Summing the contributions of touched addresses bounds the number of transferred
+      cells for a fixed scale and start.
+  - lean: BinaryToeplitz.Online.start_count
+    module: lean/CirculantEntropy/ProbeWeight.lean
+    status: proved
+    source: Corollary 7.1. An update can belong to a fixed-length interval at no more starting positions
+      than its length.
+  - lean: BinaryToeplitz.Online.one_probe
+    module: lean/CirculantEntropy/ProbeWeight.lean
+    status: proved
+    source: Corollary 7.1. For a fixed cell and update, the weight summed over all starts and scales is
+      at most one plus the sum of gap-to-height ratios.
+  - lean: BinaryToeplitz.Online.weighted_total
+    module: lean/CirculantEntropy/ProbeUpper.lean
+    status: proved
+    source: Corollary 7.1. Under separation and fit the weighted sum of transfer counts is bounded by
+      the total number of distinct cell visits per update times one plus the ratio sum.
+  - lean: BinaryToeplitz.Online.scale_family
+    module: lean/CirculantEntropy/ProbeMean.lean
+    status: proved
+    source: Corollary 7.1. One fixed vector gives the average cost bound for a family satisfying the size,
+      separation, gap sum and entropy scale conditions.
+  - lean: BinaryToeplitz.Online.Schedule.stride_pos
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. The exponent stride k is positive.
+  - lean: BinaryToeplitz.Online.Schedule.count_cost
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. If b is the number of scales, then D is at most 4kb.
+  - lean: BinaryToeplitz.Online.Schedule.level
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Each selected exponent e satisfies D ≤ 4e.
+  - lean: BinaryToeplitz.Online.Schedule.top
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Every exponent is at most twice the integer part of D/4 plus one.
+  - lean: BinaryToeplitz.Online.Schedule.wide
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. For D at least 65, 2(D+2) is at most 2 raised to the integer part of D/4.
+  - lean: BinaryToeplitz.Online.Schedule.height
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Every block height is at least D.
+  - lean: BinaryToeplitz.Online.Schedule.short
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. The length of the gap does not exceed the height.
+  - lean: BinaryToeplitz.Online.Schedule.length_bound
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. The total length of the three intervals is at most h(D+2).
+  - lean: BinaryToeplitz.Online.Schedule.fit
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Each triple of intervals fits in the stream for every chosen start.
+  - lean: BinaryToeplitz.Online.Schedule.wide_gap
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Two raised to the stride k is at least 4D².
+  - lean: BinaryToeplitz.Online.Schedule.separated
+    module: lean/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. A later scale has a gap longer than the entire triple at an earlier scale.
+  - lean: BinaryToeplitz.Online.Schedule.delay_sum
+    module: lean/CirculantEntropy/ProbeUniform.lean
+    status: proved
+    source: Corollary 7.1. The sum of the ratios g/h is at most two.
+  - lean: BinaryToeplitz.Online.Schedule.mean
+    module: lean/CirculantEntropy/ProbeUniform.lean
+    status: proved
+    source: Corollary 7.1. For the chosen integer scales there is a common vector with an average lower
+      bound at every word size.
+  - lean: BinaryToeplitz.Online.log_bounds
+    module: lean/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. The real base-two logarithm of a positive integer lies between its integer
+      logarithm and the next integer.
+  - lean: BinaryToeplitz.Online.log_mono
+    module: lean/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. The base-two logarithm is increasing on positive arguments.
+  - lean: BinaryToeplitz.Online.one_le_lg
+    module: lean/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. An argument of at least two has base-two logarithm at least one.
+  - lean: BinaryToeplitz.Online.scale_count
+    module: lean/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. For N at least 2^64, L is at least 64 and the number of scales is at least
+      L/(32 log₂ L).
+  - lean: BinaryToeplitz.Online.deterministic
+    module: lean/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. A fixed vector forces the explicit mean lower bound for every deterministic
+      machine computing the specified answers.
+  - lean: BinaryToeplitz.Online.Plan.card_le
+    module: lean/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. The number of distinct addresses touched by a decision tree is at most the
+      number of probes on its execution path.
+  - lean: BinaryToeplitz.Online.Plan.no_write
+    module: lean/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. An untouched address retains its value.
+  - lean: BinaryToeplitz.Online.Plan.locality
+    module: lean/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. Agreement on touched addresses suffices for the same local behavior of an adaptive
+      decision tree.
+  - lean: BinaryToeplitz.Online.total_le_probes
+    module: lean/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. The sum of distinct address counts over updates is at most the number of probes,
+      counting repetitions.
+  - lean: BinaryToeplitz.Online.online_convolution
+    module: lean/CirculantEntropy/ProbeRandom.lean
+    status: proved
+    source: Corollary 7.1. The expectation bound holds on some deterministic input for zero-error random
+      tapes on any probability space with measurable costs up to null sets.
+  - lean: CirculantClaim.CellProbe.run_eq
+    module: lean/Solution.lean
+    status: proved
+    source: Corollary 7.1. The independent decision tree interpreter and the proof model have the same
+      answer, memory and probe count.
+  - lean: CirculantClaim.CellProbe.memory_eq
+    module: lean/Solution.lean
+    status: proved
+    source: Corollary 7.1. The independent interface and the proof model agree on the memory before every
+      update.
+  - lean: CirculantClaim.CellProbe.probes_eq
+    module: lean/Solution.lean
+    status: proved
+    source: Corollary 7.1. The total probe count in the independent statement equals that of its translated
+      algorithm.
+  - lean: CirculantClaim.CellProbe.correct_to
+    module: lean/Solution.lean
+    status: proved
+    source: Corollary 7.1. Correctness for an individual input in the independent statement implies correctness
+      in the transfer model.
+  - lean: Circulant.RowCount.coordinate
+    module: lean/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. Each integer correlation lies between zero and n for every input.
+  - lean: Circulant.RowCount.range_size
+    module: lean/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. The whole output takes at most (n+1)^s values, even if rows repeat.
+  - lean: Circulant.RowCount.entropy_range
+    module: lean/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. A finite observation has entropy at most the base-two logarithm of any positive
+      bound on its range size.
+  - lean: Circulant.RowCount.necessary
+    module: lean/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. Entropy of s successive rows is at most s log₂(n+1), so retaining n/10 bits requires
+      at least n/(10 log₂(n+1)) rows.
+  - lean: Circulant.BlockCount.at_least
+    module: lean/CirculantEntropy/BlockCount.lean
+    status: proved
+    source: Section 2. An observation of d binary columns has at least 2^(n−d) inputs in its zero fibre.
+  - lean: Circulant.BlockCount.exact_count
+    module: lean/CirculantEntropy/BlockCount.lean
+    status: proved
+    source: Section 2. For every nonzero binary row and every admissible window of d columns, the annihilation
+      event has exactly 2^(n−d) inputs.
+  - lean: Circulant.BlockCount.bad_bound
+    module: lean/CirculantEntropy/BlockCount.lean
+    status: proved
+    source: Section 2. Counting nonzero rows gives the union bound for 22 blocks and the strict probability
+      bounds 22/2^15 and 1/1000.
+  - source: Section 1, literature comparison
     status: not-formalized
-    note: The alphabet upper bound and the comparison with Cantor and Mills supply background in the manuscript.
-  - source: Section 2, specific estimates in the exposition
+    note: The comparison with the unrestricted detecting matrices of Cantor and Mills is a citation. The
+      elementary row-count bound is proved separately.
+  - source: Section 2, auxiliary estimates in the exposition
     status: not-formalized
-    note: Lean proves both entropy ranges. The paper uses full rectangular blocks for the second estimate.
-      The displayed rank-event bound and each numerical relaxation are not separate comparison targets.
+    note: The exact one-row count and the strict probability estimates for 22 blocks are formalized in
+      block_count. The paper also gives a cyclic-polynomial argument and intermediate numerical relaxations.
+      Lean derives the entropy bounds without separately stating each of those steps.
   - source: Proposition 3.1, Lemma 4.1 and Proposition 5.1 in their precise paper forms
     status: not-formalized
     note: The formal proof of (1.4) bounds the integral of the collision expression directly. It does
       not need an independent volume theorem for the exceptional set. The paper gives a second-moment
       identity by differentiation and a covolume bound. Lean uses a one-sided perturbation, a lower bound
       on translated sums and a finite ideal sum.
-  - source: Corollary 7.1, the lower bound on probes
-    status: not-formalized
-    note: The proof of existence of the common vector assumes scale separation and fit. The asymptotic
-      choice of scales, decoder, code lengths, charging argument and reduction to randomized algorithms
-      are on paper.
   - source: Section 8, enumeration through length eight
     status: not-formalized
     note: The exact example for two bits is proved in Lean. The remaining finite enumeration is a Python
