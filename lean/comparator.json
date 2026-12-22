@@ -23,7 +23,10 @@
     "CirculantClaim.width_pow",
     "CirculantClaim.power_matrix",
     "CirculantClaim.simultaneous",
-    "CirculantClaim.two_bits"
+    "CirculantClaim.two_bits",
+    "CirculantClaim.online",
+    "CirculantClaim.row_count",
+    "CirculantClaim.block_count"
   ],
   "definition_names": [],
   "permitted_axioms": [

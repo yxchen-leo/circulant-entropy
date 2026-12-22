@@ -8,7 +8,7 @@
 
 The large-range proof uses a symmetry-preserving Gaussian estimate, building on work of [Letwin, Reis and Rothvoss](https://arxiv.org/abs/2610.29238v2) and [Regev and Stephens-Davidowitz](https://arxiv.org/abs/1502.04796). The application addresses [Conjecture 1 of Clifford, Jalsenius and Sach](https://arxiv.org/abs/1504.00834). Their information-transfer argument underlies the paper's computational application.
 
-This development combines the ranges, proves the conditional bounds under either conditioning, treats a shorter row range and derives the binary Toeplitz matrix bounds. The unconditional catalogue target remains available as `OMA.solution`.
+This development combines the ranges, proves the conditional bounds under either conditioning, treats a shorter row range and derives the binary Toeplitz matrix bounds. The online argument specifies a finite schedule and an explicit lower bound for zero-error adaptive decision trees, including an arbitrary distribution over independent tapes. The unconditional catalogue target remains available as `OMA.solution`.
 
 ## Source history
 
@@ -18,6 +18,6 @@ The earlier `MO176987.lean` has been split into the sample-space definitions, Ga
 
 ## Use of AI and review status
 
-OpenAI Codex (GPT-6) was used extensively to develop mathematical arguments, write and check Lean proofs, search the literature, run computations, draft the paper and organize this repository. OpenAI Codex (gpt-6.3-astra) assisted with the source comparison, additional Lean proofs, exposition, finite checks and release verification in version 1.1.0. Earlier components have their own authors and tool histories. Details appear in the [bibliography](../paper/references.tex) and the Lean headers.
+OpenAI Codex (GPT-6) was used extensively to develop mathematical arguments, write and check Lean proofs, search the literature, run computations, draft the paper and organize this repository. OpenAI Codex (gpt-6.3-astra) assisted with the source comparison, additional Lean proofs, exposition, finite checks and release verification in version 1.1.0. In version 1.2.0 the same tool assisted with the explicit probe and row bounds, the formalization and cross-checks, and the revised paper. Earlier components have their own authors and tool histories. Details appear in the [bibliography](../paper/references.tex) and the Lean headers.
 
 The verification record covers the specified declarations and finite tests. Human assessment of the exposition, the match to the original literature and any claim of priority remains separate. No external endorsement or acceptance is implied.

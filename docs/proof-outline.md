@@ -12,7 +12,9 @@
 
 ## The Toeplitz application
 
-[Section 7](../paper/sections/07-toeplitz.tex) partitions the rows into fifteen blocks of equal length. Conditional subadditivity and cyclic symmetry give a lower bound on average over first rows. Fixing a suitable first row produces a single matrix. At each of the heights used for online convolution the chosen matrix has an integral width without rounding. The [formal construction](../lean/CirculantEntropy/Online.lean) combines the matrices in a single vector. The arguments bounding the cost of a run in Corollary 7.1 are on paper.
+[Section 7](../paper/sections/07-toeplitz.tex) partitions the rows into fifteen blocks of equal length. Conditional subadditivity and cyclic symmetry give a lower bound on average over first rows. Fixing a suitable first row produces a single matrix. At each of the heights used for online convolution the chosen matrix has an integral width without rounding. The [formal construction](../lean/CirculantEntropy/Online.lean) combines the matrices in a single vector. The vector does not depend on the algorithm or the word size.
+
+In the online problem, first fix the input outside a block. The [transfer message](../lean/CirculantEntropy/ProbeModel.lean) lets a decoder recover a high-entropy output block, so [many cells](../lean/CirculantEntropy/ProbeLower.lean) must be listed on average. If the same address is used both before and after a gap with no visit in between, the elapsed time identifies the scale. That observation [bounds the total weight](../lean/CirculantEntropy/ProbeUpper.lean). The [finite choice of scales](../lean/CirculantEntropy/ProbeSchedule.lean) works for every stream length at least two to the power 64. Finally, [averaging over random tapes](../lean/CirculantEntropy/ProbeRandom.lean) gives one input with the desired expected cost.
 
 [Section 8](../paper/sections/08-verification.tex) explains differences in the intermediate arguments. The formalization uses a one-sided perturbation in the Gaussian estimate. The paper uses a derivative on a fixed subspace.
 

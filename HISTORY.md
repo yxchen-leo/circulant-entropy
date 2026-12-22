@@ -1,5 +1,11 @@
 # Version history
 
+## Repository release v1.2.0 · 22 December 2026
+
+The [row bound](lean/CirculantEntropy/ProbeRows.lean) explains why linearly many bits require at least a constant times the length divided by its logarithm in rows. For each nonzero binary row, [BlockCount](lean/CirculantEntropy/BlockCount.lean) counts the first rows that annihilate a block of consecutive columns. The union bound over 22 blocks gives a failure probability strictly below $1/1000$. [Corollary 7.1](paper/sections/07-toeplitz.tex) now gives an explicit finite lower bound for exact online convolution. For lengths of at least $2^{64}$, one fixed vector works at every positive word size. The [formal model](lean/CirculantEntropy/ProbePlan.lean) includes repeated probes. The [expectation argument](lean/CirculantEntropy/ProbeRandom.lean) applies to input-independent random tapes with zero error.
+
+The independent statement list grows from 22 to 25 and the axiom inventory from 453 to 504. The [theorem map](docs/theorem-map.md) identifies the remaining differences between the paper and the formal proof.
+
 ## Repository release v1.1.0 · 20 December 2026
 
 [Source comparison](lean/CirculantEntropy/SourceComparison.lean) proves the implication from the catalogue problem to the eventual real-matrix statement with strictly fewer rows than columns. It includes the two input entropies, the reindexing in equation (1.1), both Toeplitz constants and the exact width at powers of two. The [online construction](lean/CirculantEntropy/Online.lean) realizes all separated blocks in one vector. [TwoBits](lean/CirculantEntropy/TwoBits.lean) checks both exact values for two bits.

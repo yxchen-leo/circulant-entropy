@@ -8,10 +8,11 @@ authors:
 - family-names: Chen
   given-names: Yanxi
 type: software
-version: 1.1.0
-abstract: Conditional on either of two independent uniform bit strings, the first floor(10 n / log n)
-  cyclic correlations have Shannon entropy at least n/10 bits on average. A single binary Toeplitz matrix
-  of height h and width floor(h log₂ h) attains at least h log₂ h / 300 bits on a uniform binary input.
+version: 1.2.0
+abstract: For two independent uniform binary strings of length n at least two, the first floor(10n / ln
+  n) cyclic correlations have at least n/10 bits of entropy on average conditional on either string. This
+  gives a binary Toeplitz matrix with high output entropy and a single vector for each sufficiently long
+  stream that forces a probe lower bound for every word size.
 keywords:
 - information theory
 - Toeplitz matrices
@@ -25,8 +26,8 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/circulant-entropy/blob/v1.1.0/output/pdf/CirculantEntropy.pdf
+  notes: Manuscript revised 22 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/circulant-entropy/blob/v1.2.0/output/pdf/CirculantEntropy.pdf
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/circulant-entropy
-date-released: '2026-12-20'
+date-released: '2026-12-22'

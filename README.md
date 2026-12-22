@@ -1,6 +1,6 @@
 # Entropy of partial circulant products and binary Toeplitz matrices
 
-**Chen Yanxi** · Version 1.1.0 · 20 December 2026 · 14 pages
+**Chen Yanxi** · Version 1.2.0 · 22 December 2026 · 15 pages
 
 [Read the paper](output/pdf/CirculantEntropy.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/circulant-entropy/releases)
 
@@ -26,9 +26,19 @@ The [original question](https://mathoverflow.net/questions/176987) concerns the 
 
 ## Reading the proof
 
-[Theorems 1.1 and 1.2](lean/CirculantEntropy/EntropyTheorems.lean) include the conditional bounds and a Toeplitz matrix with high output entropy. The [average assertion](lean/CirculantEntropy/Toeplitz.lean) explains why one first row suffices. In Corollary 7.1, Lean constructs a [common vector](lean/CirculantEntropy/Online.lean) for given scales satisfying the size and separation conditions. **The cost lower bound for online convolution has a written proof.** The [two-bit example](lean/CirculantEntropy/TwoBits.lean) has an exact Lean proof and a separate [enumeration](computations/finite.py).
+[Theorems 1.1 and 1.2](lean/CirculantEntropy/EntropyTheorems.lean) give the conditional entropy bounds and the high-entropy Toeplitz matrix. The [average over first rows](lean/CirculantEntropy/Toeplitz.lean) explains why one row suffices. The [row-count estimate](lean/CirculantEntropy/ProbeRows.lean) bounds the output entropy from above, without any independence assumption on the rows. The [block calculation](lean/CirculantEntropy/BlockCount.lean) counts the rows that annihilate a rectangular block and gives the strict bounds in Section 2.
 
-The [proof outline](docs/proof-outline.md) follows the sections. The [Lean guide](lean/README.md) describes the 22 independent [statements](lean/Challenge.lean) and their proofs. The [index](docs/lean-index.md) and [machine-readable map](formalization.yaml) include 431 further declarations checked for axiom dependencies and kernel replay.
+**One string works for every word size.** For each $N$ at least $2^{64}$ there is a binary string of length $N$ such that, for every positive word size $w$ and every zero-error algorithm in the stated model, some input forces at least
+
+$$
+\frac{N(\log_2 N)^2}{2073600\,w\log_2\log_2 N}
+$$
+
+expected probes. [Corollary 7.1](paper/sections/07-toeplitz.tex) gives the argument. The [independent statement](lean/Challenge.lean) specifies the adaptive decision trees. The proof [chooses the scales](lean/CirculantEntropy/ProbeSchedule.lean), [recovers the outputs](lean/CirculantEntropy/ProbeModel.lean), [counts probes](lean/CirculantEntropy/ProbeUpper.lean) and [averages over random tapes](lean/CirculantEntropy/ProbeRandom.lean).
+
+The exact [two-bit calculation](lean/CirculantEntropy/TwoBits.lean) is also checked by a separate [enumeration](computations/finite.py).
+
+The [proof outline](docs/proof-outline.md) follows the sections. The [Lean guide](lean/README.md) describes the 25 independent [statements](lean/Challenge.lean) and their proofs. The [index](docs/lean-index.md) and [machine-readable map](formalization.yaml) include 476 further declarations checked for axiom dependencies and kernel replay.
 
 ## Reproduce the results
 

@@ -112,10 +112,103 @@
       ]
     },
     {
+      "module": "CirculantEntropy.ProbeMessage",
+      "imports": [
+        "CirculantEntropy.Online"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeModel",
+      "imports": [
+        "CirculantEntropy.ProbeMessage"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeInput",
+      "imports": [
+        "CirculantEntropy.ProbeModel"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeLower",
+      "imports": [
+        "CirculantEntropy.ProbeInput"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeCount",
+      "imports": [
+        "CirculantEntropy.ProbeLower"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeWeight",
+      "imports": [
+        "CirculantEntropy.ProbeCount"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeUpper",
+      "imports": [
+        "CirculantEntropy.ProbeWeight"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeMean",
+      "imports": [
+        "CirculantEntropy.ProbeUpper"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeSchedule",
+      "imports": [
+        "CirculantEntropy.ProbeMean"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeUniform",
+      "imports": [
+        "CirculantEntropy.ProbeSchedule"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeLog",
+      "imports": [
+        "CirculantEntropy.ProbeUniform"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbePlan",
+      "imports": [
+        "CirculantEntropy.ProbeLog"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeRandom",
+      "imports": [
+        "CirculantEntropy.ProbePlan"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.ProbeRows",
+      "imports": [
+        "CirculantEntropy.ConditionalEntropy"
+      ]
+    },
+    {
+      "module": "CirculantEntropy.BlockCount",
+      "imports": [
+        "CirculantEntropy.ConditionalEntropy"
+      ]
+    },
+    {
       "module": "CirculantEntropy",
       "imports": [
         "CirculantEntropy.Online",
-        "CirculantEntropy.TwoBits"
+        "CirculantEntropy.TwoBits",
+        "CirculantEntropy.ProbeRandom",
+        "CirculantEntropy.ProbeRows",
+        "CirculantEntropy.BlockCount"
       ]
     },
     {
@@ -562,6 +655,54 @@
     "Circulant.Conditional.Example.collision",
     "Circulant.Conditional.Example.information",
     "Circulant.Conditional.Example.conditioned",
-    "Circulant.Conditional.Example.at_rows"
+    "Circulant.Conditional.Example.at_rows",
+    "BinaryToeplitz.Online.message_mass",
+    "BinaryToeplitz.Online.message_bound",
+    "BinaryToeplitz.Online.sent_iff",
+    "BinaryToeplitz.Online.decode",
+    "BinaryToeplitz.Online.sum_replace",
+    "BinaryToeplitz.Online.output_difference",
+    "BinaryToeplitz.Online.block_entropy",
+    "BinaryToeplitz.Online.transfer_lower",
+    "BinaryToeplitz.Online.toll_nonneg",
+    "BinaryToeplitz.Online.amount_upper",
+    "BinaryToeplitz.Online.start_count",
+    "BinaryToeplitz.Online.one_probe",
+    "BinaryToeplitz.Online.weighted_total",
+    "BinaryToeplitz.Online.scale_family",
+    "BinaryToeplitz.Online.Schedule.stride_pos",
+    "BinaryToeplitz.Online.Schedule.count_cost",
+    "BinaryToeplitz.Online.Schedule.level",
+    "BinaryToeplitz.Online.Schedule.top",
+    "BinaryToeplitz.Online.Schedule.wide",
+    "BinaryToeplitz.Online.Schedule.height",
+    "BinaryToeplitz.Online.Schedule.short",
+    "BinaryToeplitz.Online.Schedule.length_bound",
+    "BinaryToeplitz.Online.Schedule.fit",
+    "BinaryToeplitz.Online.Schedule.wide_gap",
+    "BinaryToeplitz.Online.Schedule.separated",
+    "BinaryToeplitz.Online.Schedule.delay_sum",
+    "BinaryToeplitz.Online.Schedule.mean",
+    "BinaryToeplitz.Online.log_bounds",
+    "BinaryToeplitz.Online.log_mono",
+    "BinaryToeplitz.Online.one_le_lg",
+    "BinaryToeplitz.Online.scale_count",
+    "BinaryToeplitz.Online.deterministic",
+    "BinaryToeplitz.Online.Plan.card_le",
+    "BinaryToeplitz.Online.Plan.no_write",
+    "BinaryToeplitz.Online.Plan.locality",
+    "BinaryToeplitz.Online.total_le_probes",
+    "BinaryToeplitz.Online.online_convolution",
+    "CirculantClaim.CellProbe.run_eq",
+    "CirculantClaim.CellProbe.memory_eq",
+    "CirculantClaim.CellProbe.probes_eq",
+    "CirculantClaim.CellProbe.correct_to",
+    "Circulant.RowCount.coordinate",
+    "Circulant.RowCount.range_size",
+    "Circulant.RowCount.entropy_range",
+    "Circulant.RowCount.necessary",
+    "Circulant.BlockCount.at_least",
+    "Circulant.BlockCount.exact_count",
+    "Circulant.BlockCount.bad_bound"
   ]
 }

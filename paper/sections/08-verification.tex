@@ -3,7 +3,7 @@
 The conditional entropy in Theorem~\ref{t:main} is an average
 over a known string. The smallest example shows how much the
 entropy can vary with that string. We then describe the formal
-proofs of the two theorems and the construction in
+proofs of the two theorems and the probe bound in
 Section~\ref{s:application}.
 
 \subsection*{Two input bits}
@@ -24,7 +24,7 @@ $2\le n\le8$, checks \eqref{e:out} and computes the collision
 probabilities by integer counting.
 
 \subsection*{The source question and the formal statements}
-The \href{https://github.com/yxchen-leo/circulant-entropy/tree/v1.1.0/lean}{Lean project}
+The \href{https://github.com/yxchen-leo/circulant-entropy/tree/v1.2.0/lean}{Lean project}
 uses uniform counting on pairs of bit strings.
 The catalogue entry \cite{statement} begins with
 $\exists N\in\N$ but continues with $\forall n\ge2$,
@@ -41,6 +41,11 @@ vectors into the real ones preserves entropy.
 When $s>0$, the first row determines the matrix and is
 recoverable from it. The formal calculation gives
 $H(M_s(X))=H(V)=n$.
+
+The proof in \tx{ProbeRows.lean} counts all possible outputs
+and bounds their entropy. The theorem \tx{row\_count} in
+\tx{Solution.lean} combines this estimate with the necessary
+row count of Section~\ref{s:intro}.
 
 In \tx{EntropyTheorems.lean}, \tx{correlations} proves
 \eqref{e:main} at both thresholds and for all larger row
@@ -71,8 +76,16 @@ averaged over the first row, and \tx{fixed\_row} gives a choice
 attaining that bound. In \tx{SourceComparison.lean},
 \tx{cjs} supplies one pair of constants for all positive heights. For prescribed scales with $a+g+h\le N$ and $g'>a+g+h$ for each larger scale, \tx{simultaneous} in \tx{Online.lean}
 constructs a single $F$ with all the required blocks.
-The choice of scales, coding and counting arguments of
-Corollary~\ref{c:online} are proved on paper.
+
+The remaining steps of Corollary~\ref{c:online} use the same
+finite decision trees as the model in Section~\ref{s:application}.
+The proof first counts distinct addresses at each update, then
+bounds that count by the number of probes. In \tx{ProbeLog.lean},
+\tx{deterministic} gives the lower bound averaged over inputs.
+The proof in \tx{ProbeRandom.lean} averages over an arbitrary
+probability space of tapes. The theorem \tx{online} in
+\tx{Solution.lean} states the result with $F$ chosen before
+the word size or the algorithm.
 
 \subsection*{Attribution and use of computational tools}
 The question and an early shared-input collision heuristic by \tx{domotorp} appear in \cite{MO}. The formal problem statement is due to \tx{trnorga} \cite{statement}.

@@ -44,7 +44,9 @@ Theorem~\ref{t:main} applies throughout the original range
 $n\ge22027$. For smaller $n$ the prescribed prefix can contain a full period or more.
 The order of the row count is necessary for a linear bound, since
 each coordinate takes at most $n+1$ values and
-$H(Y_s)\le s\lgx(n+1)$.
+$H(Y_s)\le s\lgx(n+1)$. In particular,
+$H(Y_s)\ge n/10$ forces $s\ge n/(10\lgx(n+1))$.
+This argument uses no independence between rows.
 
 The order $n/\log n$ is also familiar from the classical problem of detecting an unknown subset by counting its intersections with prescribed sets. In matrix language, for unrestricted binary rows one can even make the map on the binary cube injective with $(2+o(1))n/\lgx n$ rows \cite[Theorem~3, p.~47]{CM}. That construction allows the sets to be chosen separately. Here all the sets are consecutive translates of a single random set, and the conclusion concerns average conditional entropy.
 

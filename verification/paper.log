@@ -1,14 +1,12 @@
-PASS tectonic CirculantEntropy.pdf (153450 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic CirculantEntropy.pdf (153450 bytes)
+PASS tectonic CirculantEntropy.pdf (155463 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP CirculantEntropy-arXiv.zip 48 files SHA256 b0b6e1deef9b574daa445fea4b55753a40bb656dc9f7cf092080a0d33dae2ab6
+ZIP CirculantEntropy-arXiv.zip 63 files SHA256 3f8ec069f596d9a09a80a266e0fbb79442ead14668103d0a6d075f90793b31f0
 
 Layout check using Poppler
-US Letter, 14 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+US Letter, 15 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  31.22  30.69  49.57  26.46
-02  31.04  30.69  28.58  38.10
+02  31.04  30.69  28.58  33.51
 03  31.04  30.69  28.58  41.63
 04  31.04  30.69  28.58  43.92
 05  31.04  30.69  28.58  44.45
@@ -17,8 +15,9 @@ US Letter, 14 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 08  31.22  30.87  28.58  37.22
 09  31.22  30.69  28.58  52.39
 10  31.04  30.87  28.58  47.80
-11  31.04  30.69  28.58  35.81
-12  31.04  30.69  28.58  47.27
-13  31.04  30.69  28.58  33.34
-14  31.04  30.87  28.58  63.85
+11  31.04  30.69  28.58  41.27
+12  31.04  30.69  28.58  39.51
+13  31.04  30.69  28.58  39.69
+14  31.04  30.69  28.58  70.20
+15  31.57  30.87  28.58  151.52
 All page margins passed, including the running heads and page numbers.

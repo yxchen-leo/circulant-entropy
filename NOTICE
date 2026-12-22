@@ -1,5 +1,5 @@
 Entropy of partial circulant products and binary Toeplitz matrices
-Software and manuscript, version 1.1.0
+Software and manuscript, version 1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -30,3 +30,9 @@ OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
 Version 1.1.0 adds the source comparison, scale construction and exact
 two-bit example. PartialRows and the commentary in Definitions have
 been revised. OpenAI Codex (gpt-6.3-astra) assisted in this revision.
+
+Version 1.2.0 adds an entropy upper bound and the online convolution
+argument in the Probe modules, with a separate specification and proof.
+BlockCount proves the precise finite estimates for rectangular blocks.
+The article retains its own copyright. OpenAI Codex (gpt-6.3-astra)
+assisted with the new mathematics, formalization, exposition and checks.
